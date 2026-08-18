@@ -1,0 +1,11 @@
+[package]
+name = "Cognitum"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# meta-llm is required for the agentic MetaLlmClient shown in the docs; it is
+# NOT enabled by default and is missing from the website's Cargo-features table.
+cognitum-one = { version = "0.3.0", features = ["mdns", "seed", "meta-llm"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+serde_json = "1"

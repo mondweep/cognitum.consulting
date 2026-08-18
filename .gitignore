@@ -1,0 +1,23 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Rust build output
+/target/
+
+# Ruflo / claude-flow local state
+/.swarm/
+/.claude-flow/
+/.hive-mind/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
