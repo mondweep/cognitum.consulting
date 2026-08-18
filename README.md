@@ -1,0 +1,2 @@
+# cognitum.consulting
+Exploring Cognitum
