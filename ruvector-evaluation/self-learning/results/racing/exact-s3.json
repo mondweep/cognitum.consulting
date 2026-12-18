@@ -1,0 +1,2274 @@
+{
+ "kind": "exact",
+ "backend": "exact (brute force)",
+ "seed": 3,
+ "episodes": 300,
+ "K": 12,
+ "GAMMA": 0.95,
+ "CRASH": -40,
+ "evals": [
+  {
+   "episode": 0,
+   "memSize": 0,
+   "trainDecisions": 0,
+   "trainLap": 0.061979166666666675,
+   "heldOutLap": 0.030208333333333337,
+   "finished": 0,
+   "knnMsP50": 0.000259,
+   "knnMsP95": 0.001315,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.05208333333333336,
+     "decisions": 114,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.19375000000000012,
+     "decisions": 330,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.04791666666666669,
+     "decisions": 107,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.03541666666666667,
+     "decisions": 82,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.04375,
+     "decisions": 82,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.03541666666666667,
+     "decisions": 82,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.014583333333333332,
+     "decisions": 23,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.09375000000000004,
+     "decisions": 179,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.06458333333333335,
+     "decisions": 132,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.03749999999999999,
+     "decisions": 81,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.03958333333333333,
+     "decisions": 98,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.0854166666666667,
+     "decisions": 190,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.03333333333333335,
+     "decisions": 79,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.04583333333333336,
+     "decisions": 93,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.043750000000000025,
+     "decisions": 61,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.02083333333333333,
+     "decisions": 42,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.03541666666666666,
+     "decisions": 89,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.0020833333333333333,
+     "decisions": 2,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 25,
+   "memSize": 2282,
+   "trainDecisions": 2282,
+   "trainLap": 0.5586805555555562,
+   "heldOutLap": 0.2527777777777778,
+   "finished": 3,
+   "knnMsP50": 0.026672,
+   "knnMsP95": 0.03978,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 518,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 506,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.9229166666666673,
+     "decisions": 547,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.8666666666666718,
+     "decisions": 358,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.668750000000003,
+     "decisions": 358,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.20208333333333317,
+     "decisions": 131,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.16041666666666674,
+     "decisions": 126,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.39583333333333354,
+     "decisions": 185,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.8437500000000004,
+     "decisions": 385,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.2770833333333329,
+     "decisions": 128,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.28749999999999953,
+     "decisions": 114,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.0791666666666667,
+     "decisions": 33,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.14166666666666652,
+     "decisions": 63,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.26875000000000043,
+     "decisions": 104,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 1,
+     "decisions": 465,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.03749999999999999,
+     "decisions": 28,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.018749999999999996,
+     "decisions": 19,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.05000000000000001,
+     "decisions": 41,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 50,
+   "memSize": 5327,
+   "trainDecisions": 5327,
+   "trainLap": 0.5470486111111117,
+   "heldOutLap": 0.35486111111111124,
+   "finished": 4,
+   "knnMsP50": 0.059097,
+   "knnMsP95": 0.073888,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.20208333333333348,
+     "decisions": 86,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 323,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 371,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.914583333333339,
+     "decisions": 359,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 350,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.20416666666666677,
+     "decisions": 96,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.17916666666666675,
+     "decisions": 85,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.11250000000000006,
+     "decisions": 69,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.3041666666666668,
+     "decisions": 169,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.2749999999999996,
+     "decisions": 111,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 491,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.3729166666666673,
+     "decisions": 167,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.21875000000000017,
+     "decisions": 107,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.6604166666666659,
+     "decisions": 270,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.7541666666666671,
+     "decisions": 319,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.16041666666666662,
+     "decisions": 80,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.33333333333333426,
+     "decisions": 225,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.0020833333333333333,
+     "decisions": 2,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 75,
+   "memSize": 9035,
+   "trainDecisions": 9035,
+   "trainLap": 0.26753472222222263,
+   "heldOutLap": 0.2326388888888893,
+   "finished": 0,
+   "knnMsP50": 0.098064,
+   "knnMsP95": 0.113511,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.0604166666666667,
+     "decisions": 20,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.1750000000000001,
+     "decisions": 46,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.7145833333333338,
+     "decisions": 293,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.8187500000000044,
+     "decisions": 326,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.28958333333333264,
+     "decisions": 110,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.2749999999999998,
+     "decisions": 84,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.014583333333333332,
+     "decisions": 8,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.18958333333333344,
+     "decisions": 117,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.2833333333333335,
+     "decisions": 108,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.03749999999999999,
+     "decisions": 14,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.10833333333333331,
+     "decisions": 104,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.24374999999999966,
+     "decisions": 80,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.13541666666666655,
+     "decisions": 102,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.17083333333333328,
+     "decisions": 71,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.05000000000000003,
+     "decisions": 35,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.4354166666666681,
+     "decisions": 211,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.3166666666666675,
+     "decisions": 174,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.2875000000000006,
+     "decisions": 151,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 100,
+   "memSize": 12081,
+   "trainDecisions": 12081,
+   "trainLap": 0.27256944444444503,
+   "heldOutLap": 0.24270833333333341,
+   "finished": 0,
+   "knnMsP50": 0.130128,
+   "knnMsP95": 0.150678,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.3500000000000002,
+     "decisions": 143,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.13958333333333345,
+     "decisions": 43,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.3770833333333336,
+     "decisions": 121,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.9645833333333389,
+     "decisions": 316,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.06874999999999995,
+     "decisions": 23,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.14375000000000007,
+     "decisions": 62,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.10625000000000005,
+     "decisions": 59,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.2541666666666668,
+     "decisions": 97,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.05000000000000002,
+     "decisions": 33,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.3604166666666671,
+     "decisions": 148,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.3916666666666675,
+     "decisions": 190,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.06458333333333337,
+     "decisions": 21,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.04166666666666669,
+     "decisions": 31,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.5229166666666647,
+     "decisions": 215,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.0479166666666667,
+     "decisions": 30,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.26875000000000054,
+     "decisions": 135,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.5000000000000018,
+     "decisions": 209,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.07500000000000004,
+     "decisions": 36,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 125,
+   "memSize": 16113,
+   "trainDecisions": 16113,
+   "trainLap": 0.3623263888888894,
+   "heldOutLap": 0.2406250000000005,
+   "finished": 0,
+   "knnMsP50": 0.173925,
+   "knnMsP95": 0.222307,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.8916666666666673,
+     "decisions": 261,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.32291666666666685,
+     "decisions": 97,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.3312500000000002,
+     "decisions": 94,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.5020833333333344,
+     "decisions": 181,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.42500000000000043,
+     "decisions": 137,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.07916666666666661,
+     "decisions": 40,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.18333333333333343,
+     "decisions": 86,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.5479166666666669,
+     "decisions": 233,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.16666666666666674,
+     "decisions": 92,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.5666666666666696,
+     "decisions": 253,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.11249999999999996,
+     "decisions": 55,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.21874999999999972,
+     "decisions": 88,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.08958333333333335,
+     "decisions": 50,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.06250000000000004,
+     "decisions": 24,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.31666666666666704,
+     "decisions": 141,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.5333333333333352,
+     "decisions": 193,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.31041666666666745,
+     "decisions": 152,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.1312499999999999,
+     "decisions": 57,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 150,
+   "memSize": 19217,
+   "trainDecisions": 19217,
+   "trainLap": 0.4805555555555558,
+   "heldOutLap": 0.27361111111111064,
+   "finished": 3,
+   "knnMsP50": 0.206329,
+   "knnMsP95": 0.241039,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 317,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.14166666666666675,
+     "decisions": 32,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.9000000000000006,
+     "decisions": 271,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.1854166666666667,
+     "decisions": 72,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 312,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.08124999999999995,
+     "decisions": 44,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.10416666666666671,
+     "decisions": 50,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.5708333333333336,
+     "decisions": 235,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.2854166666666668,
+     "decisions": 126,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.4354166666666681,
+     "decisions": 145,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 382,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.06250000000000003,
+     "decisions": 32,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.6166666666666641,
+     "decisions": 227,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.1624999999999999,
+     "decisions": 61,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.4333333333333324,
+     "decisions": 161,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.22083333333333363,
+     "decisions": 80,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.2062500000000002,
+     "decisions": 83,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.0020833333333333333,
+     "decisions": 2,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 175,
+   "memSize": 22073,
+   "trainDecisions": 22073,
+   "trainLap": 0.3640625000000006,
+   "heldOutLap": 0.18055555555555583,
+   "finished": 1,
+   "knnMsP50": 0.235067,
+   "knnMsP95": 0.264612,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 380,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.5375000000000004,
+     "decisions": 179,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.07291666666666671,
+     "decisions": 24,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.34166666666666606,
+     "decisions": 114,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.668750000000003,
+     "decisions": 253,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.3062499999999992,
+     "decisions": 104,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.014583333333333332,
+     "decisions": 8,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.10208333333333339,
+     "decisions": 28,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.21041666666666678,
+     "decisions": 67,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.03958333333333333,
+     "decisions": 16,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.7041666666666716,
+     "decisions": 281,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.3708333333333339,
+     "decisions": 179,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.08333333333333336,
+     "decisions": 42,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.26875000000000043,
+     "decisions": 99,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.1666666666666666,
+     "decisions": 72,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.350000000000001,
+     "decisions": 197,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.21250000000000022,
+     "decisions": 74,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.0020833333333333333,
+     "decisions": 2,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 200,
+   "memSize": 24892,
+   "trainDecisions": 24892,
+   "trainLap": 0.32829861111111175,
+   "heldOutLap": 0.3513888888888887,
+   "finished": 1,
+   "knnMsP50": 0.264864,
+   "knnMsP95": 0.305024,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.48333333333333367,
+     "decisions": 161,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.8937500000000006,
+     "decisions": 281,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.429166666666667,
+     "decisions": 131,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.12291666666666672,
+     "decisions": 53,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.4479166666666673,
+     "decisions": 165,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.6083333333333354,
+     "decisions": 197,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.014583333333333332,
+     "decisions": 8,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.14583333333333343,
+     "decisions": 50,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.06875000000000003,
+     "decisions": 31,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.03958333333333333,
+     "decisions": 41,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.11666666666666663,
+     "decisions": 45,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.5687500000000032,
+     "decisions": 209,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.4916666666666651,
+     "decisions": 216,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 1,
+     "decisions": 401,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.22916666666666682,
+     "decisions": 72,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.11458333333333327,
+     "decisions": 48,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.21250000000000024,
+     "decisions": 82,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.060416666666666695,
+     "decisions": 29,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 225,
+   "memSize": 27905,
+   "trainDecisions": 27905,
+   "trainLap": 0.4543402777777781,
+   "heldOutLap": 0.34375000000000044,
+   "finished": 3,
+   "knnMsP50": 0.313285,
+   "knnMsP95": 0.366605,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.3958333333333336,
+     "decisions": 131,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 320,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.6270833333333338,
+     "decisions": 220,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.6916666666666699,
+     "decisions": 235,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 331,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.26666666666666666,
+     "decisions": 71,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.10625000000000005,
+     "decisions": 46,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.7500000000000003,
+     "decisions": 363,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.07083333333333336,
+     "decisions": 25,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.2249999999999997,
+     "decisions": 78,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0,
+     "decisions": 566,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.3187499999999998,
+     "decisions": 153,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 1,
+     "decisions": 352,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.08541666666666671,
+     "decisions": 27,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.09375000000000001,
+     "decisions": 28,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.38750000000000095,
+     "decisions": 138,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.4625000000000015,
+     "decisions": 171,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.033333333333333326,
+     "decisions": 13,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 250,
+   "memSize": 31893,
+   "trainDecisions": 31893,
+   "trainLap": 0.5315972222222234,
+   "heldOutLap": 0.4569444444444453,
+   "finished": 0,
+   "knnMsP50": 0.352239,
+   "knnMsP95": 0.391714,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.25000000000000017,
+     "decisions": 83,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.7937500000000005,
+     "decisions": 223,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.7354166666666672,
+     "decisions": 201,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.4145833333333337,
+     "decisions": 114,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.9416666666666724,
+     "decisions": 296,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.9312500000000059,
+     "decisions": 297,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.660416666666667,
+     "decisions": 260,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.09166666666666672,
+     "decisions": 35,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.8958333333333338,
+     "decisions": 370,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.22083333333333308,
+     "decisions": 65,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.27291666666666625,
+     "decisions": 115,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.17083333333333317,
+     "decisions": 74,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.2062499999999999,
+     "decisions": 70,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.8041666666666686,
+     "decisions": 276,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.8916666666666699,
+     "decisions": 320,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.6541666666666669,
+     "decisions": 265,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.11874999999999995,
+     "decisions": 44,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.06666666666666671,
+     "decisions": 25,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 275,
+   "memSize": 34711,
+   "trainDecisions": 34711,
+   "trainLap": 0.3932291666666672,
+   "heldOutLap": 0.29409722222222234,
+   "finished": 3,
+   "knnMsP50": 0.372598,
+   "knnMsP95": 0.408545,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.06666666666666671,
+     "decisions": 28,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 290,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.4333333333333336,
+     "decisions": 118,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 290,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.4875000000000008,
+     "decisions": 165,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.908333333333339,
+     "decisions": 271,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.23333333333333345,
+     "decisions": 106,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.037500000000000006,
+     "decisions": 13,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.06250000000000003,
+     "decisions": 23,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.06875000000000005,
+     "decisions": 26,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.2854166666666662,
+     "decisions": 99,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.13541666666666657,
+     "decisions": 54,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.11458333333333326,
+     "decisions": 52,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.08333333333333338,
+     "decisions": 28,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 1,
+     "decisions": 358,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.11666666666666663,
+     "decisions": 44,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.3208333333333342,
+     "decisions": 116,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.1291666666666666,
+     "decisions": 43,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  },
+  {
+   "episode": 300,
+   "memSize": 37342,
+   "trainDecisions": 37342,
+   "trainLap": 0.49531250000000043,
+   "heldOutLap": 0.41006944444444576,
+   "finished": 1,
+   "knnMsP50": 0.413798,
+   "knnMsP95": 0.460816,
+   "per": [
+    {
+     "track": "oval",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.2541666666666669,
+     "decisions": 89,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.23750000000000016,
+     "decisions": 67,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "oval",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.7145833333333338,
+     "decisions": 217,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.28124999999999967,
+     "decisions": 80,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.668750000000003,
+     "decisions": 222,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "kidney",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 1,
+     "decisions": 339,
+     "crashed": false,
+     "finished": true
+    },
+    {
+     "track": "cone-alley",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.8187500000000004,
+     "decisions": 329,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.4791666666666669,
+     "decisions": 174,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-alley",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.5187500000000003,
+     "decisions": 183,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0,
+     "heldOut": false,
+     "lap": 0.2916666666666662,
+     "decisions": 97,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.3333333333333333,
+     "heldOut": false,
+     "lap": 0.11666666666666663,
+     "decisions": 45,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "chicanes",
+     "start": 0.6666666666666666,
+     "heldOut": false,
+     "lap": 0.5625000000000031,
+     "decisions": 227,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.1020833333333333,
+     "decisions": 49,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.9833333333333382,
+     "decisions": 315,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "hairpins (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.8125000000000023,
+     "decisions": 295,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0,
+     "heldOut": true,
+     "lap": 0.02083333333333333,
+     "decisions": 15,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.3333333333333333,
+     "heldOut": true,
+     "lap": 0.1020833333333333,
+     "decisions": 55,
+     "crashed": true,
+     "finished": false
+    },
+    {
+     "track": "cone-twister (unseen)",
+     "start": 0.6666666666666666,
+     "heldOut": true,
+     "lap": 0.4395833333333347,
+     "decisions": 161,
+     "crashed": true,
+     "finished": false
+    }
+   ]
+  }
+ ],
+ "wallSeconds": 14.748
+}

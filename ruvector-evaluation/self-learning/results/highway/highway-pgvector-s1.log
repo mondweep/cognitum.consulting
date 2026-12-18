@@ -1,0 +1,7 @@
+[highway pgvector s1] ep   0 mem      0 return 8.9 crash 1.00 2s
+[highway pgvector s1] ep  25 mem    518 return 18.4 crash 0.38 14s
+[highway pgvector s1] ep  50 mem   1042 return 16.1 crash 0.50 27s
+[highway pgvector s1] ep  75 mem   1609 return 15.2 crash 0.62 40s
+[highway pgvector s1] ep 100 mem   2089 return 17.7 crash 0.38 52s
+[highway pgvector s1] ep 125 mem   2673 return 18.3 crash 0.38 66s
+[highway pgvector s1] ep 150 mem   3242 return 18.1 crash 0.62 79s

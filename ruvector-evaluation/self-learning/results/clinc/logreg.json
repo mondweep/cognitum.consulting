@@ -1,0 +1,38 @@
+{
+ "kind": "logreg",
+ "backend": "logistic regression (scikit-learn), retrained at each checkpoint",
+ "curve": [
+  {
+   "feedbackItems": 150,
+   "testAccuracy": 0.37666666666666665
+  },
+  {
+   "feedbackItems": 300,
+   "testAccuracy": 0.5153333333333333
+  },
+  {
+   "feedbackItems": 600,
+   "testAccuracy": 0.656
+  },
+  {
+   "feedbackItems": 1200,
+   "testAccuracy": 0.7446666666666667
+  },
+  {
+   "feedbackItems": 2400,
+   "testAccuracy": 0.8393333333333334
+  },
+  {
+   "feedbackItems": 4800,
+   "testAccuracy": 0.86
+  },
+  {
+   "feedbackItems": 9600,
+   "testAccuracy": 0.892
+  },
+  {
+   "feedbackItems": 15000,
+   "testAccuracy": 0.904
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+[racetrack exact s1] ep   0 mem      0 return 43.4 crash 1.00 unseen 38.7 3s
+[racetrack exact s1] ep  20 mem    703 return 59.7 crash 1.00 unseen 50.7 16s
+[racetrack exact s1] ep  40 mem   1891 return 94.0 crash 0.50 unseen 92.5 38s
+[racetrack exact s1] ep  60 mem   3408 return 92.8 crash 0.75 unseen 117.6 65s
+[racetrack exact s1] ep  80 mem   5204 return 87.3 crash 0.75 unseen 122.0 97s
+[racetrack exact s1] ep 100 mem   6856 return 82.0 crash 1.00 unseen 120.8 128s
+[racetrack exact s1] ep 120 mem   9161 return 92.7 crash 0.75 unseen 103.1 171s

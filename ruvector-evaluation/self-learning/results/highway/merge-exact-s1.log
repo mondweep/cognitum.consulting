@@ -1,0 +1,7 @@
+[merge exact s1] ep   0 mem      0 return 7.3 crash 1.00 1s
+[merge exact s1] ep  25 mem    275 return 10.0 crash 1.00 5s
+[merge exact s1] ep  50 mem    601 return 11.6 crash 1.00 11s
+[merge exact s1] ep  75 mem    934 return 11.6 crash 1.00 17s
+[merge exact s1] ep 100 mem   1263 return 11.3 crash 1.00 23s
+[merge exact s1] ep 125 mem   1616 return 12.7 crash 1.00 29s
+[merge exact s1] ep 150 mem   1938 return 12.6 crash 1.00 35s

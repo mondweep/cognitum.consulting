@@ -1,0 +1,476 @@
+{
+ "scenario": "highway",
+ "kind": "exact",
+ "seed": 1,
+ "backend": "exact (brute force)",
+ "version": null,
+ "sona": null,
+ "K": 12,
+ "GAMMA": 0.9,
+ "evals": [
+  {
+   "episode": 0,
+   "memSize": 0,
+   "ret": 8.857533202730142,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.036972,
+   "per": [
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 6.2660439427910966,
+     "steps": 8,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.733333333333334,
+     "steps": 26,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 6.965377767190848,
+     "steps": 9,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.632044434686411,
+     "steps": 4,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 8.832044433857515,
+     "steps": 11,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 6.965377767190848,
+     "steps": 9,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 3.533333333333333,
+     "steps": 5,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 13.932710609457763,
+     "steps": 17,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 25,
+   "memSize": 518,
+   "ret": 18.365146694094022,
+   "crashRate": 0.375,
+   "unseenRet": null,
+   "knnMsP50": 0.046889,
+   "per": [
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 20.41959767625873,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.15355450236967,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 14.779785712850053,
+     "steps": 20,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.179831090288438,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 16.82991186907707,
+     "steps": 23,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 23.052448322247006,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.020221169036336,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 6.485823210624879,
+     "steps": 8,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 50,
+   "memSize": 1042,
+   "ret": 16.07000860423231,
+   "crashRate": 0.5,
+   "unseenRet": null,
+   "knnMsP50": 0.052717,
+   "per": [
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.965148692543533,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 12.179306925643806,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 6.949102300428942,
+     "steps": 9,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 17.13223996567465,
+     "steps": 24,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.31893145098997,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 23.419757318744846,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.0467961636381085,
+     "steps": 3,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.548786016194615,
+     "steps": 30,
+     "crashed": false
+    }
+   ]
+  },
+  {
+   "episode": 75,
+   "memSize": 1433,
+   "ret": 14.995972552223105,
+   "crashRate": 0.5,
+   "unseenRet": null,
+   "knnMsP50": 0.065903,
+   "per": [
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.08480288491854,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 12.179306925643806,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.58625248019826,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.897555925424317,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 16.28580305477131,
+     "steps": 22,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 20.020221169036336,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.0467961636381085,
+     "steps": 3,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.8670418141541463,
+     "steps": 4,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 100,
+   "memSize": 1897,
+   "ret": 15.293965878415097,
+   "crashRate": 0.625,
+   "unseenRet": null,
+   "knnMsP50": 0.07605500000000001,
+   "per": [
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.878333646782984,
+     "steps": 29,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 14.646445497634508,
+     "steps": 16,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.319585990087234,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.35354696884819,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 15.853091558620026,
+     "steps": 22,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.386885387555584,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.0467961636381085,
+     "steps": 3,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.8670418141541463,
+     "steps": 4,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 125,
+   "memSize": 2452,
+   "ret": 17.201594349695295,
+   "crashRate": 0.25,
+   "unseenRet": null,
+   "knnMsP50": 0.086799,
+   "per": [
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.799110674307883,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 24.020221169032148,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.686887835703,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.35354696884819,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.452264784323305,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.386885387555584,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.0467961636381085,
+     "steps": 3,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.8670418141541463,
+     "steps": 4,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 150,
+   "memSize": 3033,
+   "ret": 18.20156707351293,
+   "crashRate": 0.375,
+   "unseenRet": null,
+   "knnMsP50": 0.105647,
+   "per": [
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.362830763242847,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 25.046842340048986,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.486887835703,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 20.14375220367387,
+     "steps": 28,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 22.25316663220296,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 21.386885387555584,
+     "steps": 30,
+     "crashed": false
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 2.0467961636381085,
+     "steps": 3,
+     "crashed": true
+    },
+    {
+     "env": "highway-fast-v0",
+     "unseen": false,
+     "ret": 10.885375262038083,
+     "steps": 16,
+     "crashed": true
+    }
+   ]
+  }
+ ],
+ "wallSeconds": 71.3476824760437,
+ "highway_env": "1.12.2"
+}

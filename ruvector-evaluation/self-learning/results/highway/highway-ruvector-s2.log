@@ -1,0 +1,7 @@
+[highway ruvector s2] ep   0 mem      0 return 9.2 crash 1.00 2s
+[highway ruvector s2] ep  25 mem    386 return 15.2 crash 0.38 11s
+[highway ruvector s2] ep  50 mem    959 return 10.2 crash 0.88 24s
+[highway ruvector s2] ep  75 mem   1477 return 14.0 crash 0.50 35s
+[highway ruvector s2] ep 100 mem   1990 return 14.2 crash 0.50 47s
+[highway ruvector s2] ep 125 mem   2588 return 17.7 crash 0.25 61s
+[highway ruvector s2] ep 150 mem   3148 return 15.4 crash 0.38 74s

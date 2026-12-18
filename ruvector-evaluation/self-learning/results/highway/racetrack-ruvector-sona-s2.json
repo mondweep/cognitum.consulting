@@ -1,0 +1,391 @@
+{
+ "scenario": "racetrack",
+ "kind": "ruvector-sona",
+ "seed": 2,
+ "backend": "ruVector HNSW + SONA",
+ "version": "0.3.29",
+ "sona": {
+  "trajectories_recorded": 0,
+  "trajectories_buffered": 0,
+  "trajectories_dropped": 0,
+  "buffer_success_rate": 1,
+  "patterns_stored": 500,
+  "patterns_learned": 500,
+  "ewc_tasks": 0,
+  "instant_ewc_tasks": 0,
+  "instant_enabled": true,
+  "background_enabled": true,
+  "forcedCycles": 12,
+  "lastForced": "Forced learning: 10 trajectories -> 50 patterns, status: completed"
+ },
+ "K": 12,
+ "GAMMA": 0.9,
+ "evals": [
+  {
+   "episode": 0,
+   "memSize": 0,
+   "ret": 42.69943004912512,
+   "crashRate": 1.0,
+   "unseenRet": 37.78296747129396,
+   "knnMsP50": 0.12809,
+   "per": [
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 18.729107412334294,
+     "steps": 21,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 13.561916766146782,
+     "steps": 16,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 71.78632014136709,
+     "steps": 76,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 66.72037587665233,
+     "steps": 71,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 40.367544044569215,
+     "steps": 43,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 35.19839089801871,
+     "steps": 38,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 20,
+   "memSize": 657,
+   "ret": 40.65188944850394,
+   "crashRate": 1.0,
+   "unseenRet": 87.05181439218126,
+   "knnMsP50": 0.334193,
+   "per": [
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 28.701502281361396,
+     "steps": 49,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 24.533995757676387,
+     "steps": 40,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 55.378429498342975,
+     "steps": 85,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 53.99363025663498,
+     "steps": 84,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 114.88437343501393,
+     "steps": 169,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 59.21925534934857,
+     "steps": 78,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 40,
+   "memSize": 1401,
+   "ret": 71.30071307477107,
+   "crashRate": 1.0,
+   "unseenRet": 115.22728423037995,
+   "knnMsP50": 0.26163,
+   "per": [
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 32.03830478458059,
+     "steps": 57,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 20.786720129177134,
+     "steps": 37,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 86.70334248450062,
+     "steps": 105,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 145.6744849008259,
+     "steps": 197,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 81.45740550784997,
+     "steps": 101,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 148.99716295290992,
+     "steps": 200,
+     "crashed": false
+    }
+   ]
+  },
+  {
+   "episode": 60,
+   "memSize": 2908,
+   "ret": 86.4456709046788,
+   "crashRate": 1.0,
+   "unseenRet": 110.01835923648552,
+   "knnMsP50": 0.25607650000000004,
+   "per": [
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 40.95373031411244,
+     "steps": 58,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 32.64607496431561,
+     "steps": 43,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 155.45458228104368,
+     "steps": 194,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 116.7282960592435,
+     "steps": 143,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 137.89316045134007,
+     "steps": 200,
+     "crashed": false
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 82.14355802163098,
+     "steps": 116,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 80,
+   "memSize": 5178,
+   "ret": 99.66654306425036,
+   "crashRate": 0.5,
+   "unseenRet": 99.54851161442586,
+   "knnMsP50": 0.272668,
+   "per": [
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 49.0226679792597,
+     "steps": 58,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 32.29686751135083,
+     "steps": 41,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 157.15297073527591,
+     "steps": 200,
+     "crashed": false
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 160.193666031115,
+     "steps": 200,
+     "crashed": false
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 60.6538832170188,
+     "steps": 97,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 138.44314001183292,
+     "steps": 200,
+     "crashed": false
+    }
+   ]
+  },
+  {
+   "episode": 100,
+   "memSize": 7211,
+   "ret": 101.20496988345758,
+   "crashRate": 0.5,
+   "unseenRet": 121.27746313832259,
+   "knnMsP50": 0.282783,
+   "per": [
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 47.80610837694877,
+     "steps": 60,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 31.656178137926094,
+     "steps": 44,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 165.07127633256405,
+     "steps": 200,
+     "crashed": false
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 160.28631668639142,
+     "steps": 200,
+     "crashed": false
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 152.0763275160979,
+     "steps": 200,
+     "crashed": false
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 90.47859876054726,
+     "steps": 112,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 120,
+   "memSize": 9541,
+   "ret": 90.6695157842608,
+   "crashRate": 1.0,
+   "unseenRet": 91.91164507769945,
+   "knnMsP50": 0.25712,
+   "per": [
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 49.25309307412115,
+     "steps": 58,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-v1",
+     "unseen": false,
+     "ret": 34.33266012783543,
+     "steps": 44,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 158.25771116160723,
+     "steps": 194,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-large-v1",
+     "unseen": false,
+     "ret": 120.83459877347937,
+     "steps": 150,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 95.35352591715737,
+     "steps": 115,
+     "crashed": true
+    },
+    {
+     "env": "racetrack-oval-v1",
+     "unseen": true,
+     "ret": 88.46976423824152,
+     "steps": 114,
+     "crashed": true
+    }
+   ]
+  }
+ ],
+ "wallSeconds": 155.43092489242554,
+ "highway_env": "1.12.2"
+}

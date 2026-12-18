@@ -1,0 +1,7 @@
+[highway ruvector-sona s4] ep   0 mem      0 return 10.7 crash 0.88 2s
+[highway ruvector-sona s4] ep  25 mem    467 return 14.8 crash 0.38 13s
+[highway ruvector-sona s4] ep  50 mem    963 return 17.5 crash 0.25 25s
+[highway ruvector-sona s4] ep  75 mem   1536 return 17.6 crash 0.38 38s
+[highway ruvector-sona s4] ep 100 mem   2053 return 18.4 crash 0.25 51s
+[highway ruvector-sona s4] ep 125 mem   2596 return 17.9 crash 0.25 64s
+[highway ruvector-sona s4] ep 150 mem   3098 return 15.4 crash 0.38 76s

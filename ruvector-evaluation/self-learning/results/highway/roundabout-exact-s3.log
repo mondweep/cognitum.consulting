@@ -1,0 +1,7 @@
+[roundabout exact s3] ep   0 mem      0 return 6.2 crash 0.62 1s
+[roundabout exact s3] ep  25 mem    183 return 6.7 crash 0.62 7s
+[roundabout exact s3] ep  50 mem    430 return 8.5 crash 0.38 14s
+[roundabout exact s3] ep  75 mem    646 return 6.3 crash 0.62 20s
+[roundabout exact s3] ep 100 mem    884 return 10.0 crash 0.12 27s
+[roundabout exact s3] ep 125 mem   1143 return 9.6 crash 0.12 34s
+[roundabout exact s3] ep 150 mem   1385 return 9.1 crash 0.25 41s

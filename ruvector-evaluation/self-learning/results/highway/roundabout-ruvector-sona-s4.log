@@ -1,0 +1,7 @@
+[roundabout ruvector-sona s4] ep   0 mem      0 return 6.6 crash 0.62 1s
+[roundabout ruvector-sona s4] ep  25 mem    227 return 9.4 crash 0.00 8s
+[roundabout ruvector-sona s4] ep  50 mem    469 return 9.4 crash 0.00 16s
+[roundabout ruvector-sona s4] ep  75 mem    729 return 7.3 crash 0.25 23s
+[roundabout ruvector-sona s4] ep 100 mem    963 return 8.4 crash 0.12 30s
+[roundabout ruvector-sona s4] ep 125 mem   1217 return 8.3 crash 0.25 38s
+[roundabout ruvector-sona s4] ep 150 mem   1474 return 9.7 crash 0.12 46s
