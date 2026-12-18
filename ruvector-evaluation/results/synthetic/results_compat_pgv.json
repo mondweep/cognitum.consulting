@@ -1,0 +1,134 @@
+[
+ {
+  "test": "CREATE EXTENSION vector",
+  "ok": true
+ },
+ {
+  "test": "column type vector(n)",
+  "ok": true
+ },
+ {
+  "test": "insert text literal",
+  "ok": true
+ },
+ {
+  "test": "L2 operator <->",
+  "ok": true
+ },
+ {
+  "test": "cosine operator <=>",
+  "ok": true
+ },
+ {
+  "test": "inner product <#>",
+  "ok": true
+ },
+ {
+  "test": "L1 operator <+>",
+  "ok": true
+ },
+ {
+  "test": "HNSW index, vector_l2_ops",
+  "ok": true
+ },
+ {
+  "test": "HNSW index, vector_cosine_ops + WITH",
+  "ok": true
+ },
+ {
+  "test": "IVFFlat index",
+  "ok": true
+ },
+ {
+  "test": "SET hnsw.ef_search",
+  "ok": true
+ },
+ {
+  "test": "SET ivfflat.probes",
+  "ok": true
+ },
+ {
+  "test": "SET hnsw.iterative_scan (0.8)",
+  "ok": true
+ },
+ {
+  "test": "l2_distance()",
+  "ok": true
+ },
+ {
+  "test": "cosine_distance()",
+  "ok": true
+ },
+ {
+  "test": "inner_product()",
+  "ok": true
+ },
+ {
+  "test": "vector_dims()",
+  "ok": true
+ },
+ {
+  "test": "vector_norm()",
+  "ok": true
+ },
+ {
+  "test": "l2_normalize()",
+  "ok": true
+ },
+ {
+  "test": "avg(vector)",
+  "ok": true
+ },
+ {
+  "test": "sum(vector)",
+  "ok": true
+ },
+ {
+  "test": "vector + vector",
+  "ok": true
+ },
+ {
+  "test": "subvector()",
+  "ok": true
+ },
+ {
+  "test": "cast to real[]",
+  "ok": true
+ },
+ {
+  "test": "cast from real[]",
+  "ok": true
+ },
+ {
+  "test": "halfvec type",
+  "ok": true
+ },
+ {
+  "test": "HNSW on halfvec expression",
+  "ok": true
+ },
+ {
+  "test": "sparsevec type",
+  "ok": true
+ },
+ {
+  "test": "binary_quantize() + bit",
+  "ok": true
+ },
+ {
+  "test": "Hamming <~> on bit",
+  "ok": true
+ },
+ {
+  "test": "filtered ANN query",
+  "ok": true
+ },
+ {
+  "test": "distance in WHERE",
+  "ok": true
+ },
+ {
+  "test": "pgvector-python type lookup",
+  "ok": true
+ }
+]

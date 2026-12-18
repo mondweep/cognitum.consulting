@@ -1,0 +1,8 @@
+group,method,engine,recall10,p50_ms
+"Filtering, 1% filter",ruVector ACORN-1 (ef 512),ruVector,0.209,4.67
+"Filtering, 1% filter",ruVector ACORN-gamma (ef 512),ruVector,0.289,7.61
+"Filtering, 1% filter",pgvector (planner default),pgvector,1.0,6.85
+Reranking,"ruVector RaBitQ, no rerank",ruVector,0.566,3.04
+Reranking,ruVector RaBitQ + GNN rerank,ruVector,0.582,8.64
+Reranking,ruVector RaBitQ + exact rerank,ruVector,0.955,3.1
+Reranking,pgvector binary + exact rerank,pgvector,0.984,5.56

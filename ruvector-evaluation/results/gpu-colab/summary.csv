@@ -1,0 +1,4 @@
+engine,runs_on,recall10,p50_ms,build_s
+GPU IVF (FAISS),A100 GPU,0.987,0.48,7.9
+ruVector HNSW,CPU,0.935,4.93,633
+FAISS HNSW,CPU (12 threads),0.937,5.76,318

@@ -1,0 +1,376 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.rv { max-width: 1120px; margin: 0 auto; color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+.rv-hero { padding: var(--cds-pad-xl) 0 var(--cds-pad-lg); }
+.rv-kicker { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 var(--cds-gap-sm); }
+.rv-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.1; margin: 0 0 var(--cds-gap-md); }
+.rv-lead { font-size: 1.15em; line-height: 1.5; max-width: 60ch; margin: 0; }
+.rv-hyps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-lg) 0; }
+.rv-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.rv-card h3 { margin: 0 0 var(--cds-gap-xs); font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.rv-card p { margin: 0 0 var(--cds-gap-sm); line-height: 1.45; }
+.rv-verdict { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.rv-bad { color: var(--color-bad); } .rv-warn { color: var(--color-warn); } .rv-ok { color: var(--color-ok); }
+.rv-scrolly { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--cds-gap-xl); align-items: start; }
+.rv-steps { padding-bottom: 30vh; }
+.rv-step { min-height: 78vh; display: flex; flex-direction: column; justify-content: center; opacity: .35; transition: opacity .2s; }
+.rv-step.is-active { opacity: 1; }
+.rv-step h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); line-height: 1.2; }
+.rv-step p { line-height: 1.55; margin: 0 0 var(--cds-gap-sm); max-width: 52ch; }
+.rv-step .rv-chapter { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: var(--cds-gap-xs); }
+.rv-sticky { position: sticky; top: 8vh; }
+.rv-stage { position: relative; min-height: 420px; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+.rv-chart-title { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 4px; }
+.rv-chart-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-sm); }
+.rv-chart svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.rv-chart svg .rv-lbl { fill: var(--color-fg); }
+.rv-chart .domain, .rv-chart .tick line { stroke: var(--cds-chart-axis); }
+.rv-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 6px 8px; font-size: var(--cds-font-size-caption); max-width: 240px; z-index: 2; }
+.rv-legend { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-sm); }
+.rv-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.rv-print-chart { display: none; }
+.rv-section { padding: var(--cds-pad-xl) 0 0; }
+.rv-section h2 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+.rv-section > p { line-height: 1.55; max-width: 70ch; }
+.rv-recs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); margin-top: var(--cds-gap-md); }
+.rv-recs ol, .rv-recs ul { margin: 0; padding-left: 1.2em; line-height: 1.5; }
+.rv-recs li { margin-bottom: var(--cds-gap-xs); }
+.rv-table-wrap { overflow-x: auto; margin-top: var(--cds-gap-md); }
+.rv-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+.rv-table th, .rv-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.rv-table th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.rv-num { font-variant-numeric: tabular-nums; }
+.rv-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+@media (max-width: 760px) {
+  .rv-scrolly { grid-template-columns: 1fr; }
+  .rv-sticky { top: 0; z-index: 1; order: -1; }
+  .rv-stage { min-height: 300px; }
+  .rv-step { min-height: 70vh; background: var(--color-bg); }
+}
+@media print {
+  .rv-sticky { display: none; }
+  .rv-step { opacity: 1; min-height: 0; break-before: page; }
+  .rv-print-chart { display: block; margin-top: var(--cds-gap-md); }
+}
+</style>
+
+<div class="rv" id="story">
+  <header class="rv-hero" id="intro">
+    <p class="rv-kicker">Evidence review · December 2026</p>
+    <h1 class="rv-title">Can ruVector replace a GPU, or pgvector? We tested both claims.</h1>
+    <p class="rv-lead">Neither holds as stated. ruVector is a capable Rust vector toolkit with interesting extras, but it is not a drop-in for pgvector, and on 1M vectors an A100 GPU answered <b data-draw="v" data-source="gpu_ratio" data-fmt="ratio-gpu">—</b> times faster per query.</p>
+    <div class="rv-hyps">
+      <div class="rv-card" id="h1-card">
+        <h3>Hypothesis 1</h3>
+        <p>ruVector's hypergraph architecture lets a CPU do computation that would normally need a GPU.</p>
+        <span class="rv-verdict rv-bad">Rejected</span>
+      </div>
+      <div class="rv-card" id="h2-card">
+        <h3>Hypothesis 2</h3>
+        <p>ruVector is a drop-in replacement for pgvector, and its hypergraph design makes it far more capable than pgvector's "flat Euclidean" graph.</p>
+        <span class="rv-verdict rv-bad">Drop-in rejected</span> <span class="rv-verdict rv-warn">More capable: narrowly</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="rv-scrolly" id="chapters">
+    <div class="rv-steps">
+      <section class="rv-step" data-step="approach" id="approach">
+        <div class="rv-chapter">Chapter 1 · Approach</div>
+        <h2>Read the code first, then test like-for-like</h2>
+        <p>We read the repository (commit 36563ff, Nov 2026) to see what each claim actually measures. Vector search in ruVector is HNSW, the same algorithm family pgvector uses. The hypergraph is a separate store for many-to-many relationships that search never touches.</p>
+        <p>Then we built pgvector 0.8.1 and ruvector-postgres 2.0.6 on one PostgreSQL 16 server, ran 33 everyday pgvector statements against each, and benchmarked both on the same data, settings and hardware. A Colab A100 run added the GPU baseline.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="compat" data-source="compat"></div>
+      </section>
+      <section class="rv-step" data-step="compat" id="dropin">
+        <div class="rv-chapter">Chapter 2 · Drop-in?</div>
+        <h2>None of 33 pgvector statements ran unchanged</h2>
+        <p>ruVector names its type <code>ruvector</code>, not <code>vector</code>, so pgvector SQL fails at the first line. After renaming types and operator classes, <b data-draw="v" data-source="compat" data-field="passed" data-where="run=ruVector after renames">—</b> of 33 statements worked.</p>
+        <p>Still missing: pgvector's distance functions, <code>avg()</code>, casts, <code>halfvec</code>, <code>sparsevec</code> and binary quantisation. pgvector tuning settings are silently ignored, and both extensions claim an index method named <code>hnsw</code>, so they cannot share a database.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="compat" data-source="compat"></div>
+      </section>
+      <section class="rv-step" data-step="speed" id="speed">
+        <div class="rv-chapter">Chapter 3 · Speed</div>
+        <h2>At the same recall, pgvector was faster</h2>
+        <p>On 100k 1,536-dimension vectors, pgvector reached <b data-draw="v" data-source="rag" data-field="recall10" data-where="engine=pgvector&amp;ef_search=100" data-fmt=".3f">—</b> recall in <b data-draw="v" data-source="rag" data-field="p50_ms" data-where="engine=pgvector&amp;ef_search=100" data-fmt=".2f">—</b> ms; ruVector needed <b data-draw="v" data-source="rag" data-field="p50_ms" data-where="engine=ruVector&amp;ef_search=200" data-fmt=".2f">—</b> ms for <b data-draw="v" data-source="rag" data-field="recall10" data-where="engine=ruVector&amp;ef_search=200" data-fmt=".3f">—</b>.</p>
+        <p>pgvector also built its index about 3 times faster. Synthetic data can flatter or punish one engine, so next we repeated the test on real embeddings.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="speed" data-source="rag"></div>
+      </section>
+      <section class="rv-step" data-step="real" id="real-data">
+        <div class="rv-chapter">Chapter 4 · Real data</div>
+        <h2>On a million real OpenAI embeddings, the gap narrowed but held</h2>
+        <p>We loaded 990k DBpedia articles embedded with OpenAI's 1,536-dim model. At about 0.98 recall, pgvector answered in <b data-draw="v" data-source="real" data-field="p50_ms" data-where="scale=990k&amp;engine=pgvector&amp;ef_search=400" data-fmt=".1f">—</b> ms and ruVector in <b data-draw="v" data-source="real" data-field="p50_ms" data-where="scale=990k&amp;engine=ruVector&amp;ef_search=400" data-fmt=".1f">—</b> ms. Across settings pgvector was 1.5–1.9× faster at matched recall.</p>
+        <p>Building the index took pgvector 67 minutes and ruVector 132. ruVector's recall did not change between ef 40 and 100, which suggests it applies a minimum search width of its own, so compare the engines at equal recall, not equal settings.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="real" data-source="real"></div>
+      </section>
+      <section class="rv-step" data-step="filter" id="filters">
+        <div class="rv-chapter">Chapter 5 · Filtered search</div>
+        <h2>Add a filter and ruVector returns half-empty results</h2>
+        <p>Real RAG queries filter ("only this customer's documents"). With a filter matching 5% of rows, ruVector searched the graph first and filtered after, so <b data-draw="v" data-source="filt" data-field="short_queries" data-where="config=ruVector ef 40">—</b> of 500 queries returned fewer than 10 results. pgvector's planner switched to an exact scan and kept full recall.</p>
+        <p>To be fair, at 1M rows pgvector's planner also chose the graph and returned only <b data-draw="v" data-source="filt1m" data-field="recall10" data-where="config=pgvector default (ef 40)" data-fmt=".0%">—</b> of the right results by default. Its iterative-scan setting fixes that (<b data-draw="v" data-source="filt1m" data-field="recall10" data-where="config=pgvector iterative scan (ef 40)" data-fmt=".0%">—</b>). We found no equivalent in ruVector, which only recovered by raising ef to 400 at about 29 ms a query.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="filter" data-source="filt"></div>
+      </section>
+      <section class="rv-step" data-step="research" id="research">
+        <div class="rv-chapter">Chapter 6 · Research modules</div>
+        <h2>ACORN and GNN reranking are not ready to carry a claim</h2>
+        <p>ruVector's answer to filtering is ACORN, a published method for filtered graph search. It lives in a separate Rust crate, so we tested it directly on 100k real vectors. With a 1% filter it found <b data-draw="v" data-source="research" data-field="recall10" data-where="method=ruVector ACORN-gamma (ef 512)" data-fmt=".0%">—</b> of the true top 10 at best, and building it took 25 minutes because it compares every pair of points. pgvector returned all of them in 7 ms.</p>
+        <p>GNN reranking re-scores a shortlist using the graph around it. Over a compressed RaBitQ first pass it lifted recall from <b data-draw="v" data-source="research" data-field="recall10" data-where="method=ruVector RaBitQ, no rerank" data-fmt=".2f">—</b> to <b data-draw="v" data-source="research" data-field="recall10" data-where="method=ruVector RaBitQ + GNN rerank" data-fmt=".2f">—</b>. Re-scoring the same shortlist with exact distances reached <b data-draw="v" data-source="research" data-field="recall10" data-where="method=ruVector RaBitQ + exact rerank" data-fmt=".2f">—</b> in a fraction of the time.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="research" data-source="research"></div>
+      </section>
+      <section class="rv-step" data-step="gpu" id="gpu">
+        <div class="rv-chapter">Chapter 7 · CPU versus GPU</div>
+        <h2>On 1M vectors, the GPU stayed an order of magnitude ahead</h2>
+        <p>On one Colab machine with an A100, GPU search answered in <b data-draw="v" data-source="gpu" data-field="p50_ms" data-where="engine=GPU IVF (FAISS)" data-fmt=".2f">—</b> ms at <b data-draw="v" data-source="gpu" data-field="recall10" data-where="engine=GPU IVF (FAISS)" data-fmt=".3f">—</b> recall. ruVector took <b data-draw="v" data-source="gpu" data-field="p50_ms" data-where="engine=ruVector HNSW" data-fmt=".2f">—</b> ms at <b data-draw="v" data-source="gpu" data-field="recall10" data-where="engine=ruVector HNSW" data-fmt=".3f">—</b>.</p>
+        <p>To its credit, ruVector was a little quicker per query than FAISS's CPU HNSW at equal recall. It is a good CPU engine, not a GPU substitute.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="gpu" data-source="gpu"></div>
+      </section>
+      <section class="rv-step" data-step="hier" id="hierarchy">
+        <div class="rv-chapter">Chapter 8 · Hierarchies</div>
+        <h2>Hyperbolic geometry helps, but the gain is in the embedding</h2>
+        <p>On the WordNet mammal taxonomy, 10-dimension Poincaré embeddings reached a MAP of <b data-draw="v" data-source="hier" data-field="MAP" data-where="embedding=Poincaré&amp;dims=10" data-fmt=".3f">—</b>, against <b data-draw="v" data-source="hier" data-field="MAP" data-where="embedding=Euclidean&amp;dims=10" data-fmt=".3f">—</b> for flat ones. That gain comes from how the embeddings are trained, outside either database.</p>
+        <p>Both databases returned the same neighbours and ancestors. ruVector's native Poincaré function was 9–13 times faster than a SQL version (13× on the full WordNet noun hierarchy), but neither database can index it, and ruVector's multi-hop Cypher queries returned nothing.</p>
+        <div class="rv-print-chart rv-chart" data-draw="chart" data-chart="hier" data-source="hier"></div>
+      </section>
+    </div>
+    <div class="rv-sticky">
+      <div class="rv-stage rv-chart" id="stage" data-embeddable data-draw="chart" data-chart="auto" data-source="compat rag real filt filt1m research gpu hier"></div>
+    </div>
+  </div>
+
+  <section class="rv-section" id="positioning">
+    <h2>How we would position and market ruVector</h2>
+    <p>Sell ruVector for what the evidence supports: a fast Rust toolkit for agent memory and graph-aware retrieval research that runs anywhere, including the edge and the browser. Stop selling it as a pgvector drop-in or a GPU alternative. Those claims fail on first contact with a technical buyer, and they undercut the parts that are genuinely good.</p>
+    <div class="rv-recs">
+      <div class="rv-card" id="recs-lead">
+        <h3>Lead with what holds up</h3>
+        <ul>
+          <li>Competitive CPU search in Rust: slightly faster per query than FAISS HNSW at equal recall on 1M vectors.</li>
+          <li>Hyperbolic, graph, GNN and attention functions inside Postgres, for teams exploring hierarchy-aware retrieval.</li>
+          <li>One codebase across server, WASM and edge devices, with no GPU or Python runtime to install.</li>
+          <li>Research breadth: ACORN filtering, RaBitQ, GNN reranking, temporal memory. Position these as labs, not features: in our tests ACORN found under 30% of filtered results and GNN reranking added under 0.02 recall.</li>
+        </ul>
+      </div>
+      <div class="rv-card" id="recs-fix">
+        <h3>Fix before you market it</h3>
+        <ol>
+          <li>Rename the index method so ruVector and pgvector can coexist, and add pgvector-named functions, casts and settings.</li>
+          <li>Fix ACORN's recall and its all-pairs build, then wire it into the Postgres planner with honest cost estimates, so filtered RAG queries return full results.</li>
+          <li>Replace the brute-force "pgvector baseline" with real pgvector runs, published with recall, latency and hardware.</li>
+          <li>Align the docs with the shipped schema: <code>ruhnsw</code> versus <code>hnsw</code>, <code>halfvec</code>, <code>sparsevec</code>, and function counts.</li>
+          <li>Fix multi-hop Cypher, and consider an index for hyperbolic distance, which would be a true differentiator.</li>
+        </ol>
+      </div>
+      <div class="rv-card" id="recs-audience">
+        <h3>Aim at the right buyer</h3>
+        <ul>
+          <li>Agent builders and researchers who want memory, graphs and learning in one toolkit.</li>
+          <li>Edge and browser use, where "no GPU, no Python" is a real advantage.</li>
+          <li>Not yet: production database teams choosing a pgvector replacement for RAG.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rv-table-wrap">
+      <table class="rv-table" id="claims-table">
+        <thead><tr><th>Avoid saying</th><th>Say instead</th></tr></thead>
+        <tbody>
+          <tr><td>"Drop-in replacement for pgvector"</td><td>"pgvector-style operators, with a migration guide"</td></tr>
+          <tr><td>"2–10× faster than pgvector"</td><td>Publish measured recall and latency against pgvector on named hardware</td></tr>
+          <tr><td>"Hypergraph lets a CPU do GPU work"</td><td>"No GPU needed for embedding search at up to about 1M vectors, at CPU-class latency"</td></tr>
+          <tr><td>"Smarter than pgvector's flat Euclidean graph"</td><td>"Adds hyperbolic and graph functions beside standard HNSW search"</td></tr>
+          <tr><td>"GNN reranking boosts accuracy"</td><td>Show it against exact reranking on the same shortlist, or leave it out</td></tr>
+          <tr><td>"143" or "230+ SQL functions"</td><td>The count the installed schema actually registers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rv-section" id="caveats">
+    <h2>What this does not cover</h2>
+    <p class="rv-note">Each configuration ran once, with a single client, on a 4-core cloud machine (Postgres tests) or one Colab A100 machine (GPU test); absolute times will differ on other hardware, the ratios are what to carry forward. Real-data tests used DBpedia OpenAI embeddings at 100k and 990k rows, filters on a synthetic category column, and WordNet for hierarchies. ACORN, RaBitQ and GNN reranking are standalone Rust crates, so we called them from a small Rust harness at 100k only; ACORN's all-pairs build made 1M impractical. We tested ruVector 2.0.6 at commit 36563ff (Nov 2026); later releases may differ. Full method, scripts and raw results are in the evidence report and the results repository.</p>
+  </section>
+</div>
+
+<script>
+window.rvStep = 'compat';
+window.rvFmt = function (v, fmt) {
+  const n = +v;
+  if (fmt === 'ratio-gpu') return '—';
+  if (!fmt) return isNaN(n) ? String(v) : d3.format(',')(n);
+  return d3.format(fmt)(n);
+};
+dash.calc('gpu_ratio', {
+  title: 'GPU speed-up per query',
+  description: 'ruVector HNSW median latency divided by GPU IVF median latency, 1M vectors on one A100 machine.',
+  inputs: ['gpu'],
+  fn: (gpu) => {
+    const r = gpu.find((d) => d.engine === 'ruVector HNSW');
+    const g = gpu.find((d) => d.engine === 'GPU IVF (FAISS)');
+    return r && g ? Math.round(+r.p50_ms / +g.p50_ms) : null;
+  }
+});
+</script>
+<script>
+dash.draw('v', (el) => {
+  const fmt = el.getAttribute('data-fmt');
+  if (fmt === 'ratio-gpu') {
+    const c = dash.data('gpu_ratio');
+    el.textContent = c.status === 'ok' && c.data != null ? String(c.data) : '—';
+    return;
+  }
+  const src = el.getAttribute('data-source');
+  const field = el.getAttribute('data-field');
+  const where = (el.getAttribute('data-where') || '').split('&').filter(Boolean).map((p) => p.split('=').map(decodeURIComponent));
+  const d = dash.data(src);
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const row = d.data.find((r) => where.every(([k, v]) => String(r[k]) === v));
+  el.textContent = row ? window.rvFmt(row[field], fmt) : '—';
+});
+</script>
+<script>
+(function () {
+  const C = () => dash.colors;
+  function tip(stage) {
+    let t = stage.querySelector('.rv-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'rv-tip'; t.hidden = true; stage.appendChild(t); }
+    return t;
+  }
+  function showTip(stage, ev, text) {
+    const t = tip(stage); const b = stage.getBoundingClientRect();
+    t.textContent = text; t.hidden = false;
+    let x = ev.clientX - b.left + 12, y = ev.clientY - b.top + 12;
+    x = Math.min(x, b.width - 250); t.style.left = Math.max(4, x) + 'px'; t.style.top = y + 'px';
+  }
+  function hideTip(stage) { const t = stage.querySelector('.rv-tip'); if (t) t.hidden = true; }
+  function head(el, title, sub) {
+    const h = document.createElement('p'); h.className = 'rv-chart-title'; h.textContent = title; el.appendChild(h);
+    const s = document.createElement('p'); s.className = 'rv-chart-sub'; s.textContent = sub; el.appendChild(s);
+  }
+  function legend(el, items) {
+    const l = document.createElement('div'); l.className = 'rv-legend';
+    items.forEach(([name, color]) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = color; s.appendChild(i); s.appendChild(document.createTextNode(name)); l.appendChild(s); });
+    el.appendChild(l);
+  }
+  function svgFor(el, h, label) {
+    const cs = getComputedStyle(el); const inner = el.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0); const w = Math.max(280, inner > 0 ? inner : 560);
+    const svg = d3.select(el).append('svg').attr('width', w).attr('height', h).attr('role', 'img').attr('aria-label', label);
+    return { svg, w };
+  }
+  function hbars(el, rows, opts) {
+    const m = { t: 8, r: 70, b: 28, l: Math.min(200, Math.max(110, el.clientWidth * 0.34)) };
+    const h = rows.length * 44 + m.t + m.b;
+    const { svg, w } = svgFor(el, h, opts.label);
+    const x = (opts.log ? d3.scaleLog() : d3.scaleLinear()).domain(opts.domain).range([m.l, w - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.name)).range([m.t, h - m.b]).padding(0.28);
+    svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(opts.log ? 4 : 5, opts.tickFmt || undefined));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'rv-lbl').attr('x', m.l - 8).attr('y', (r) => y(r.name) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((r) => r.name);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', x(opts.domain[0])).attr('y', (r) => y(r.name)).attr('height', y.bandwidth())
+      .attr('width', (r) => Math.max(1, x(r.value) - x(opts.domain[0]))).style('fill', (r) => r.color)
+      .on('pointermove', (ev, r) => showTip(el, ev, r.tip)).on('pointerleave', () => hideTip(el));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'rv-lbl').attr('x', (r) => x(r.value) + 6).attr('y', (r) => y(r.name) + y.bandwidth() / 2).attr('dy', '0.35em').text((r) => r.valueLabel);
+  }
+  function curve(el, data, xd, yd, ticks) {
+      const m = { t: 10, r: 20, b: 40, l: 48 }; const h = 320;
+      const { svg, w } = svgFor(el, h, 'Line chart of recall against median latency for pgvector and ruVector');
+      const rows = data.map((r) => ({ ...r, recall10: +r.recall10, p50_ms: +r.p50_ms, ef_search: +r.ef_search }));
+      const x = d3.scaleLog().domain(xd).range([m.l, w - m.r]);
+      const y = d3.scaleLinear().domain(yd).range([h - m.b, m.t]);
+      svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).tickValues(ticks).tickFormat((v) => v + ' ms'));
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('.2f')));
+      svg.append('g').selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', (v) => y(v)).attr('y2', (v) => y(v)).style('stroke', 'var(--cds-chart-grid)');
+      ['pgvector', 'ruVector'].forEach((eng, i) => {
+        const pts = rows.filter((r) => r.engine === eng).sort((a, b) => a.ef_search - b.ef_search);
+        if (!pts.length) return;
+        svg.append('path').datum(pts).attr('fill', 'none').style('stroke', C()[i]).attr('stroke-width', 2.5).attr('d', d3.line().x((r) => x(r.p50_ms)).y((r) => y(r.recall10)));
+        svg.append('g').selectAll('circle').data(pts).join('circle').attr('r', 5).attr('cx', (r) => x(r.p50_ms)).attr('cy', (r) => y(r.recall10)).style('fill', C()[i])
+          .on('pointermove', (ev, r) => showTip(el, ev, `${eng}, ef ${r.ef_search}: recall ${r.recall10.toFixed(3)} at ${r.p50_ms.toFixed(1)} ms`)).on('pointerleave', () => hideTip(el));
+        const last = pts[pts.length - 1];
+        svg.append('text').attr('class', 'rv-lbl').attr('x', x(last.p50_ms)).attr('y', y(last.recall10) - 10).attr('text-anchor', 'end').text(eng);
+      });
+      legend(el, [['pgvector 0.8.1', C()[0]], ['ruVector 2.0.6', C()[1]]]);
+      return true;
+  }
+  const charts = {
+    compat(el) {
+      const d = dash.data('compat'); if (d.status !== 'ok') return false;
+      head(el, 'pgvector statements that ran', 'Out of 33 everyday pgvector statements');
+      hbars(el, d.data.map((r, i) => ({ name: r.run, value: +r.passed, valueLabel: `${r.passed} / ${r.total}`, color: i === 0 ? C()[0] : C()[1], tip: `${r.run}: ${r.passed} of ${r.total} statements ran` })), { domain: [0, 33], label: 'Bar chart: pgvector 33 of 33, ruVector unchanged 0 of 33, ruVector after renames 15 of 33' });
+      return true;
+    },
+    speed(el) {
+      const d = dash.data('rag'); if (d.status !== 'ok') return false;
+      head(el, 'Recall versus median query time', '100k synthetic 1,536-dim vectors, top 10, one client. Up and left is better.');
+      return curve(el, d.data, [2, 50], [0.84, 1], [2, 5, 10, 20, 50]);
+    },
+    real(el) {
+      const d = dash.data('real'); if (d.status !== 'ok') return false;
+      head(el, 'Recall versus median query time, real embeddings', '990k DBpedia OpenAI 1,536-dim vectors, top 10, one client. Up and left is better.');
+      return curve(el, d.data.filter((r) => r.scale === '990k'), [5, 50], [0.9, 1], [5, 10, 20, 50]);
+    },
+    filter(el) {
+      const d = dash.data('filt'); const d2 = dash.data('filt1m'); if (d.status !== 'ok' || d2.status !== 'ok') return false;
+      const bar = (rows) => rows.map((r) => ({ name: r.config, value: +r.recall10, valueLabel: d3.format('.0%')(+r.recall10), color: r.config.startsWith('pgvector') ? C()[0] : C()[1], tip: `${r.config}: recall ${(+r.recall10).toFixed(3)}, ${r.p50_ms} ms median, ${r.short_queries} of 500 queries short` }));
+      head(el, 'Recall with a 5% filter, 100k synthetic', 'Share of the true top 10 returned; 500 queries');
+      hbars(el, bar(d.data), { domain: [0, 1], tickFmt: '.0%', label: 'Bar chart of filtered recall at 100k: pgvector 100%, ruVector 48% at ef 40 and 88% at ef 400' });
+      head(el, 'Recall with a 5% filter, 990k real embeddings', 'Defaults leave both engines short; pgvector has a setting that fixes it');
+      hbars(el, bar(d2.data), { domain: [0, 1], tickFmt: '.0%', label: 'Bar chart of filtered recall at 990k: pgvector default 20%, pgvector iterative scan 94%, ruVector 50% at ef 40 and 97% at ef 400' });
+      return true;
+    },
+    research(el) {
+      const d = dash.data('research'); if (d.status !== 'ok') return false;
+      head(el, 'ruVector research modules versus plain methods', '100k DBpedia OpenAI vectors, recall of the true top 10. Hover for latency.');
+      ['Filtering, 1% filter', 'Reranking'].forEach((g) => {
+        const p = document.createElement('p'); p.className = 'rv-chart-sub'; p.textContent = g === 'Reranking' ? 'Reranking a 100-candidate shortlist (pgvector: 200)' : 'Filtered search, 1% of rows match'; el.appendChild(p);
+        hbars(el, d.data.filter((r) => r.group === g).map((r) => ({ name: r.method, value: +r.recall10, valueLabel: (+r.recall10).toFixed(2), color: r.engine === 'pgvector' ? C()[0] : C()[1], tip: `${r.method}: recall ${(+r.recall10).toFixed(3)}, ${(+r.p50_ms).toFixed(1)} ms median` })), { domain: [0, 1], label: g === 'Reranking' ? 'Bar chart: RaBitQ alone 0.57, with GNN rerank 0.58, with exact rerank 0.96; pgvector binary plus exact rerank 0.98' : 'Bar chart: ACORN-1 0.21, ACORN-gamma 0.29, pgvector 1.00' });
+      });
+      legend(el, [['pgvector', C()[0]], ['ruVector', C()[1]]]);
+      return true;
+    },
+    gpu(el) {
+      const d = dash.data('gpu'); if (d.status !== 'ok') return false;
+      head(el, 'Median time per query, 1M vectors', 'Same Colab machine (A100 + 12 CPU threads). Log scale; shorter is faster.');
+      const col = (r) => (r.runs_on.startsWith('A100') ? C()[2] : r.engine.startsWith('ruVector') ? C()[1] : 'var(--cds-chart-muted)');
+      hbars(el, d.data.map((r) => ({ name: r.engine, value: +r.p50_ms, valueLabel: `${(+r.p50_ms).toFixed(2)} ms`, color: col(r), tip: `${r.engine} on ${r.runs_on}: ${(+r.p50_ms).toFixed(2)} ms, recall ${(+r.recall10).toFixed(3)}, build ${r.build_s} s` })), { domain: [0.1, 10], log: true, tickFmt: '~g', label: 'Bar chart of latency: GPU 0.48 ms, ruVector 4.9 ms, FAISS CPU 5.8 ms' });
+      legend(el, [['GPU', C()[2]], ['ruVector (CPU)', C()[1]], ['FAISS (CPU)', 'var(--cds-chart-muted)']]);
+      return true;
+    },
+    hier(el) {
+      const d = dash.data('hier'); if (d.status !== 'ok') return false;
+      head(el, 'How well embeddings preserve the taxonomy', 'Mean average precision on WordNet mammals; higher is better');
+      hbars(el, d.data.map((r) => ({ name: `${r.embedding}, ${r.dims}-dim`, value: +r.MAP, valueLabel: (+r.MAP).toFixed(2), color: r.embedding.startsWith('Poinc') ? C()[1] : 'var(--cds-chart-muted)', tip: `${r.embedding} ${r.dims}-dim: MAP ${(+r.MAP).toFixed(3)}, mean rank ${r.mean_rank}` })), { domain: [0, 1], label: 'Bar chart of MAP: Poincaré beats Euclidean at 2 and 10 dimensions' });
+      return true;
+    }
+  };
+  dash.draw('chart', (el) => {
+    el.replaceChildren();
+    const kind = el.getAttribute('data-chart') === 'auto' ? (window.rvStep === 'approach' ? 'compat' : window.rvStep) : el.getAttribute('data-chart');
+    const ok = charts[kind] && charts[kind](el);
+    if (!ok) {
+      const p = document.createElement('p'); p.className = 'rv-note';
+      const st = ['compat', 'rag', 'real', 'filt', 'filt1m', 'research', 'gpu', 'hier'].map((s) => dash.data(s).status);
+      p.textContent = st.includes('error') ? 'This chart could not load its data.' : '—';
+      el.appendChild(p);
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  const steps = document.querySelectorAll('.rv-step');
+  if (!steps.length) return;
+  function activate(s) {
+    steps.forEach((x) => x.classList.toggle('is-active', x === s));
+    const k = s.getAttribute('data-step');
+    if (k && k !== window.rvStep) { window.rvStep = k; dash.draw('chart'); }
+    if (s.id) dash.setLink(s.id);
+  }
+  activate(steps[0]);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) activate(e.target); });
+  }, { root: document, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+  steps.forEach((s) => io.observe(s));
+  window.addEventListener('beforeprint', () => dash.draw('chart'));
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+})();
+</script>

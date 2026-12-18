@@ -1,0 +1,12 @@
+[package]
+name = "rv-harness"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ruvector-acorn = { path = "../ruvector/crates/ruvector-acorn" }
+ruvector-gnn-rerank = { path = "../ruvector/crates/ruvector-gnn-rerank" }
+ruvector-rabitq = { path = "../ruvector/crates/ruvector-rabitq" }
+
+[profile.release]
+opt-level = 3

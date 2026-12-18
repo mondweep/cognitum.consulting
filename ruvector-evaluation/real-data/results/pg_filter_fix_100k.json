@@ -1,0 +1,260 @@
+[
+ {
+  "recall10": 1.0,
+  "p50_ms": 6.895188000271446,
+  "p95_ms": 8.128359949296282,
+  "short": 0,
+  "sel": 1,
+  "mode": "planner default, iterative off",
+  "plan": "->  Sort  (cost=716.25..718.80 rows=1020 width=12) | ->  Bitmap Heap Scan on f100  (cost=12.20..694.21 rows=1020 width=12) | ->  Bitmap Index Scan on f100_a  (c"
+ },
+ {
+  "recall10": 0.9886,
+  "p50_ms": 51.21553500066511,
+  "p95_ms": 55.05296759911289,
+  "short": 10,
+  "sel": 10,
+  "mode": "planner default, iterative off",
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=645.16..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.321630998281762,
+  "p95_ms": 12.473763403249905,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=off",
+  "ef": 40,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.464682500445633,
+  "p95_ms": 12.770223050574712,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=off",
+  "ef": 100,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.385643998437445,
+  "p95_ms": 12.764819902622548,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=off",
+  "ef": 200,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.451635500634438,
+  "p95_ms": 13.024912400396714,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=off",
+  "ef": 400,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.530469000717858,
+  "p95_ms": 12.393031549254374,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 40,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.43857749957533,
+  "p95_ms": 12.431503199331926,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 100,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.501567001687363,
+  "p95_ms": 13.821465998807968,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 200,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.608292998062097,
+  "p95_ms": 12.928803350951057,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 400,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.446911999883014,
+  "p95_ms": 12.69332694882905,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 40,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.440079999374575,
+  "p95_ms": 12.682399699042433,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 100,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.312876500596758,
+  "p95_ms": 12.033267401602643,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 200,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 1.0,
+  "p50_ms": 11.26144750014646,
+  "p95_ms": 12.609530349436682,
+  "short": 0,
+  "sel": 1,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 400,
+  "plan": "->  Sort  (cost=1914.59..1917.14 rows=1020 width=12) | ->  Seq Scan on f100  (cost=0.00..1892.55 rows=1020 width=12)"
+ },
+ {
+  "recall10": 0.397,
+  "p50_ms": 2.059383501546108,
+  "p95_ms": 2.689286651002476,
+  "short": 499,
+  "sel": 10,
+  "mode": "hnsw only, iterative=off",
+  "ef": 40,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=645.16..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.854,
+  "p50_ms": 3.6446064987103455,
+  "p95_ms": 4.80960525037517,
+  "short": 228,
+  "sel": 10,
+  "mode": "hnsw only, iterative=off",
+  "ef": 100,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=650.26..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9732000000000001,
+  "p50_ms": 5.913144999794895,
+  "p95_ms": 8.018702551089518,
+  "short": 1,
+  "sel": 10,
+  "mode": "hnsw only, iterative=off",
+  "ef": 200,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=657.89..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9858,
+  "p50_ms": 9.7994200004905,
+  "p95_ms": 13.511992550775174,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=off",
+  "ef": 400,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=671.84..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9516,
+  "p50_ms": 4.245804500897066,
+  "p95_ms": 6.683554600385829,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 40,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=645.16..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9584000000000001,
+  "p50_ms": 4.376625500299269,
+  "p95_ms": 7.927077547901716,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 100,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=650.26..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9736000000000001,
+  "p50_ms": 6.095481499869493,
+  "p95_ms": 8.194376250503408,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 200,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=657.89..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9858,
+  "p50_ms": 10.181188999922597,
+  "p95_ms": 13.90425905028678,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=relaxed_order",
+  "ef": 400,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=671.84..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9052,
+  "p50_ms": 4.147087000092142,
+  "p95_ms": 6.892987098217416,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 40,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=645.16..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9408000000000001,
+  "p50_ms": 4.304205998778343,
+  "p95_ms": 7.862290700359154,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 100,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=650.26..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9734,
+  "p50_ms": 6.051156000467017,
+  "p95_ms": 8.497950898163253,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 200,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=657.89..404838.78 rows=9910 width=12)"
+ },
+ {
+  "recall10": 0.9858,
+  "p50_ms": 10.2135070010263,
+  "p95_ms": 13.763054299852229,
+  "short": 0,
+  "sel": 10,
+  "mode": "hnsw only, iterative=strict_order",
+  "ef": 400,
+  "plan": "->  Index Scan using f100_hnsw on f100  (cost=671.84..404838.78 rows=9910 width=12)"
+ }
+]

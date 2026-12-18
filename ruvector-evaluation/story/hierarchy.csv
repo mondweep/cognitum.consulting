@@ -1,0 +1,5 @@
+embedding,dims,MAP,mean_rank
+Poincaré,2,0.576,29.5
+Euclidean,2,0.125,80.9
+Poincaré,10,0.925,18.9
+Euclidean,10,0.350,19.3

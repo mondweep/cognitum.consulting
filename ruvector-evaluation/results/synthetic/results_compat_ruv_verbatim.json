@@ -1,0 +1,167 @@
+[
+ {
+  "test": "CREATE EXTENSION vector",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "column type vector(n)",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "insert text literal",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "L2 operator <->",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "cosine operator <=>",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "inner product <#>",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "L1 operator <+>",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "HNSW index, vector_l2_ops",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "HNSW index, vector_cosine_ops + WITH",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "IVFFlat index",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "SET hnsw.ef_search",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "SET ivfflat.probes",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "SET hnsw.iterative_scan (0.8)",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "l2_distance()",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "cosine_distance()",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "inner_product()",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "vector_dims()",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "vector_norm()",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "l2_normalize()",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "avg(vector)",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "sum(vector)",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "vector + vector",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "subvector()",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "cast to real[]",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "cast from real[]",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "halfvec type",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "HNSW on halfvec expression",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "sparsevec type",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "binary_quantize() + bit",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "Hamming <~> on bit",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "filtered ANN query",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "distance in WHERE",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ },
+ {
+  "test": "pgvector-python type lookup",
+  "ok": false,
+  "error": "type \"vector\" does not exist"
+ }
+]

@@ -1,0 +1,7 @@
+MATCH (a:Synset {name: ''dog.n.01''})-[:IS_A]->(p) RETURN p.name
+[{"p.name": "canine.n.02"}, {"p.name": "domestic_animal.n.01"}]
+MATCH (a:Synset {name: ''dog.n.01''})-[:IS_A]->(p)-[:IS_A]->(g) RETURN g.name
+[{"g.name": null}, {"g.name": null}]
+MATCH (a:Synset {name: ''dog.n.01''})-[:IS_A*1..3]->(p) RETURN p.name
+[]
+Expected (NLTK): dog.n.01 -> canine.n.02, domestic_animal.n.01 -> carnivore.n.01, animal.n.01

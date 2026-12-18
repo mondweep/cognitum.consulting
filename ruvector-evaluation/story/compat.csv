@@ -1,0 +1,4 @@
+run,passed,total
+pgvector as-is,33,33
+ruVector as-is,0,33
+ruVector after renames,15,33

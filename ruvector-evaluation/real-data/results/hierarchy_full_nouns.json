@@ -1,0 +1,47 @@
+{
+ "pgv": {
+  "poincare_knn_agreement_with_numpy": 1.0,
+  "poincare_knn_p50_ms": 675.8652730004542,
+  "poincare_knn_p95_ms": 717.4935872502828,
+  "poincare_plan": "Limit  (cost=24292.38..24292.40 rows=10 width=12)\n  ->  Sort  (cost=24292.38..24497.66 rows=82115 width=12)\n        Sort Key: (poincare_dist(emb, '{0.07410974,0.019099556,-0.043365013,0.43695027,-0.40017554,0.28682056,-0.088942215,-0.111891985,0.041792966,-0.592856}'::real[]))\n        ->  Seq Scan on wn_nodes  (cost=0.00..22517.90 rows=82115 width=12)",
+  "ancestors_cte_exact": 1.0,
+  "ancestors_cte_p50_ms": 0.6737064995832043
+ },
+ "ruv": {
+  "poincare_knn_agreement_with_numpy": 1.0,
+  "poincare_knn_p50_ms": 50.140065999585204,
+  "poincare_knn_p95_ms": 54.60163860007014,
+  "poincare_plan": "Limit  (cost=4554.41..4554.43 rows=10 width=8)\n  ->  Sort  (cost=4554.41..4802.61 rows=99280 width=8)\n        Sort Key: (ruvector_poincare_distance(emb, '{0.07410974,0.019099556,-0.043365013,0.43695027,-0.40017554,0.28682056,-0.088942215,-0.111891985,0.041792966,-0.592856}'::real[], '-1'::real))\n        ->  Seq Scan on wn_nodes  (cost=0.00..2409.00 rows=99280 width=8)",
+  "ancestors_cte_exact": 1.0,
+  "ancestors_cte_p50_ms": 180.24099600006593
+ },
+ "ruv_cypher_graph": {
+  "one hop": {
+   "ok": true,
+   "rows": 1,
+   "sample": [
+    [
+     {
+      "p.name": "moth.n.01"
+     }
+    ]
+   ]
+  },
+  "variable length": {
+   "ok": true,
+   "rows": 1,
+   "sample": [
+    []
+   ]
+  },
+  "shortest_path_to_root": {
+   "ok": false,
+   "error": "No path found"
+  },
+  "expected_ancestors": 12,
+  "stats_same_conn": "{'name': 'wn', 'labels': ['Synset'], 'edge_count': 84427, 'edge_types': ['IS_A'], 'node_count': 82115}",
+  "load_s": 33.50265908241272,
+  "list_graphs_new_conn": "['wn']",
+  "stats_new_conn": "{'name': 'wn', 'labels': ['Synset'], 'edge_count': 84427, 'edge_types': ['IS_A'], 'node_count': 82115}"
+ }
+}

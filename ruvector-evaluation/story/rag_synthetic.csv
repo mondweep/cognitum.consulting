@@ -1,0 +1,9 @@
+engine,ef_search,recall10,p50_ms,p95_ms
+pgvector,40,0.856,2.92,4.86
+pgvector,100,0.964,4.65,7.46
+pgvector,200,0.981,8.04,12.03
+pgvector,400,0.985,17.01,21.85
+ruVector,40,0.914,8.66,17.77
+ruVector,100,0.914,8.89,18.90
+ruVector,200,0.967,16.93,30.01
+ruVector,400,0.986,40.37,55.62

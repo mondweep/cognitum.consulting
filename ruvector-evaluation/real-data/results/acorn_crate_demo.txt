@@ -1,0 +1,40 @@
+ACORN Filtered-HNSW Benchmark
+Dataset: n=5000, D=128, queries=500, k=10
+Hardware: x86_64
+
+Build times:
+  FlatFiltered:  1.2 ms
+  ACORN-1:       220.4 ms
+  ACORN-γ (γ=2): 219.3 ms
+
+Variant                      Sel%    Rec@10        QPS      Mem(MB)  Build(ms)
+------------------------------------------------------------------------------
+FlatFiltered (baseline)       50%    100.0%       5618        2.44        1.2
+ACORN-1 (γ=1, M=16)           50%     24.7%      40623        2.75      220.4
+ACORN-γ (γ=2, M=32)           50%     34.5%      28119        3.05      219.3
+
+FlatFiltered (baseline)       10%    100.0%      24937        2.44        1.2
+ACORN-1 (γ=1, M=16)           10%     64.2%      32481        2.75      220.4
+ACORN-γ (γ=2, M=32)           10%     79.7%      19852        3.05      219.3
+
+FlatFiltered (baseline)        1%    100.0%      83830        2.44        1.2
+ACORN-1 (γ=1, M=16)            1%     92.7%      12596        2.75      220.4
+ACORN-γ (γ=2, M=32)            1%     96.0%       8156        3.05      219.3
+
+
+Recall@10 sweep across selectivities (ACORN-γ vs FlatFiltered):
+    Sel%  FlatFiltered R@10      ACORN-γ R@10
+--------------------------------------------
+     50%             100.0%              34.5%
+     20%             100.0%              59.8%
+     10%             100.0%              79.7%
+      5%             100.0%              92.0%
+      2%             100.0%              96.3%
+      1%             100.0%              96.0%
+
+Graph edge statistics:
+  ACORN-1 total edges: ~80000
+  ACORN-γ total edges: ~160000
+  Edge ratio γ/1: 2.00×
+
+Done.
