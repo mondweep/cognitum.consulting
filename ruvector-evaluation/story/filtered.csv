@@ -1,0 +1,4 @@
+config,recall10,p50_ms,short_queries
+pgvector (exact filter plan),1.000,27.0,0
+ruVector ef 40,0.481,8.8,487
+ruVector ef 400,0.883,39.9,1

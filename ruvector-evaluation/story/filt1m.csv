@@ -1,0 +1,5 @@
+config,recall10,p50_ms,short_queries
+pgvector default (ef 40),0.205,3.47,500
+pgvector iterative scan (ef 40),0.939,11.36,0
+ruVector ef 40,0.499,10.83,487
+ruVector ef 400,0.967,28.84,0

@@ -1,0 +1,92 @@
+{
+ "engine": "ruv",
+ "n": 100000,
+ "dim": 1536,
+ "nq": 500,
+ "ext_version": "0.3.0",
+ "load_s": 48.79400944709778,
+ "table_bytes": 824442880,
+ "index_build_s": 586.756210565567,
+ "index_bytes": 819208192,
+ "plan_unfiltered": "Limit  (cost=0.10..0.13 rows=10 width=8)\n  ->  Index Scan using items_hnsw on items  (cost=0.10..294.72 rows=100000 width=8)\n        Order By: (emb <=> '[q]'::ruvector)",
+ "plan_filtered": "Limit  (cost=0.10..0.21 rows=10 width=8)\n  ->  Index Scan using items_hnsw on items  (cost=0.10..57.24 rows=5000 width=8)\n        Order By: (emb <=> '[q]'::ruvector)\n        Filter: (cat = 1)",
+ "runs": [
+  {
+   "ef": 40,
+   "filtered": false,
+   "iterative": null,
+   "recall10": 0.9142,
+   "p50_ms": 8.656896500042421,
+   "p95_ms": 17.771112449884185,
+   "p99_ms": 20.905150770011,
+   "qps_1client": 104.94869208618834,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 100,
+   "filtered": false,
+   "iterative": null,
+   "recall10": 0.9142,
+   "p50_ms": 8.893718499962233,
+   "p95_ms": 18.89528479983937,
+   "p99_ms": 21.390920929968612,
+   "qps_1client": 102.42424441188842,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 200,
+   "filtered": false,
+   "iterative": null,
+   "recall10": 0.9674,
+   "p50_ms": 16.93085300007624,
+   "p95_ms": 30.012014249984986,
+   "p99_ms": 33.07031170989375,
+   "qps_1client": 58.22997371111748,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 400,
+   "filtered": false,
+   "iterative": null,
+   "recall10": 0.9862000000000001,
+   "p50_ms": 40.36842099992555,
+   "p95_ms": 55.62397815007215,
+   "p99_ms": 58.151148079873565,
+   "qps_1client": 28.082518615599305,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 40,
+   "filtered": true,
+   "iterative": null,
+   "recall10": 0.48079999999999995,
+   "p50_ms": 8.756111000025157,
+   "p95_ms": 18.317012400063955,
+   "p99_ms": 21.370191289975082,
+   "qps_1client": 102.76543094169475,
+   "queries_with_fewer_than_10": 487
+  },
+  {
+   "ef": 100,
+   "filtered": true,
+   "iterative": null,
+   "recall10": 0.48079999999999995,
+   "p50_ms": 9.047178999935568,
+   "p95_ms": 18.375836849872933,
+   "p99_ms": 21.02007023998112,
+   "qps_1client": 102.02212418688882,
+   "queries_with_fewer_than_10": 487
+  },
+  {
+   "ef": 400,
+   "filtered": true,
+   "iterative": null,
+   "recall10": 0.8834000000000001,
+   "p50_ms": 39.883149000047524,
+   "p95_ms": 54.21488925012454,
+   "p99_ms": 56.776771200072744,
+   "qps_1client": 28.448007337010978,
+   "queries_with_fewer_than_10": 1
+  }
+ ]
+}

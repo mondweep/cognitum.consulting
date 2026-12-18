@@ -1,0 +1,152 @@
+[
+ {
+  "test": "CREATE EXTENSION vector",
+  "ok": true
+ },
+ {
+  "test": "column type vector(n)",
+  "ok": true
+ },
+ {
+  "test": "insert text literal",
+  "ok": true
+ },
+ {
+  "test": "L2 operator <->",
+  "ok": true
+ },
+ {
+  "test": "cosine operator <=>",
+  "ok": true
+ },
+ {
+  "test": "inner product <#>",
+  "ok": true
+ },
+ {
+  "test": "L1 operator <+>",
+  "ok": false,
+  "error": "operator does not exist: ruvector <+> unknown"
+ },
+ {
+  "test": "HNSW index, vector_l2_ops",
+  "ok": true
+ },
+ {
+  "test": "HNSW index, vector_cosine_ops + WITH",
+  "ok": true
+ },
+ {
+  "test": "IVFFlat index",
+  "ok": false,
+  "error": "access method \"ivfflat\" does not exist"
+ },
+ {
+  "test": "SET hnsw.ef_search",
+  "ok": true
+ },
+ {
+  "test": "SET ivfflat.probes",
+  "ok": true
+ },
+ {
+  "test": "SET hnsw.iterative_scan (0.8)",
+  "ok": true
+ },
+ {
+  "test": "l2_distance()",
+  "ok": false,
+  "error": "function l2_distance(ruvector, unknown) does not exist"
+ },
+ {
+  "test": "cosine_distance()",
+  "ok": false,
+  "error": "function cosine_distance(ruvector, unknown) does not exist"
+ },
+ {
+  "test": "inner_product()",
+  "ok": false,
+  "error": "function inner_product(ruvector, unknown) does not exist"
+ },
+ {
+  "test": "vector_dims()",
+  "ok": false,
+  "error": "function vector_dims(ruvector) does not exist"
+ },
+ {
+  "test": "vector_norm()",
+  "ok": false,
+  "error": "function vector_norm(ruvector) does not exist"
+ },
+ {
+  "test": "l2_normalize()",
+  "ok": false,
+  "error": "function l2_normalize(ruvector) does not exist"
+ },
+ {
+  "test": "avg(vector)",
+  "ok": false,
+  "error": "function avg(ruvector) does not exist"
+ },
+ {
+  "test": "sum(vector)",
+  "ok": false,
+  "error": "function sum(ruvector) does not exist"
+ },
+ {
+  "test": "vector + vector",
+  "ok": true
+ },
+ {
+  "test": "subvector()",
+  "ok": false,
+  "error": "function subvector(ruvector, integer, integer) does not exist"
+ },
+ {
+  "test": "cast to real[]",
+  "ok": false,
+  "error": "cannot cast type ruvector to real[]"
+ },
+ {
+  "test": "cast from real[]",
+  "ok": false,
+  "error": "cannot cast type real[] to ruvector"
+ },
+ {
+  "test": "halfvec type",
+  "ok": false,
+  "error": "type \"halfvec\" does not exist"
+ },
+ {
+  "test": "HNSW on halfvec expression",
+  "ok": false,
+  "error": "type \"halfvec\" does not exist"
+ },
+ {
+  "test": "sparsevec type",
+  "ok": false,
+  "error": "type \"sparsevec\" does not exist"
+ },
+ {
+  "test": "binary_quantize() + bit",
+  "ok": false,
+  "error": "function binary_quantize(ruvector) does not exist"
+ },
+ {
+  "test": "Hamming <~> on bit",
+  "ok": false,
+  "error": "operator does not exist: bit <~> bit"
+ },
+ {
+  "test": "filtered ANN query",
+  "ok": true
+ },
+ {
+  "test": "distance in WHERE",
+  "ok": true
+ },
+ {
+  "test": "pgvector-python type lookup",
+  "ok": true
+ }
+]

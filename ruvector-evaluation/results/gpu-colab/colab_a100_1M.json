@@ -1,0 +1,24 @@
+{
+ "params": {"n": 1000000, "dim": 1536, "nq": 1000, "noise": 0.3},
+ "host": {"gpu": "NVIDIA A100-SXM4-80GB, driver 580.82.07, CUDA 13.0", "cpu_threads": 12, "platform": "Google Colab, High RAM"},
+ "note": "Transcribed from the run output pasted into the project thread on 2026-12-17.",
+ "results": {
+  "faiss_gpu_flat": {"recall10": 1.0, "build_s": 1.939, "batch_qps": 3139.8, "p50_ms": 7.437, "p95_ms": 7.505},
+  "faiss_gpu_ivf": {"build_s": 7.932, "nlist": 4000, "runs": [
+    {"nprobe": 8, "recall10": 0.8656, "batch_qps": 93472.6, "p50_ms": 0.445, "p95_ms": 0.658},
+    {"nprobe": 32, "recall10": 0.9873, "batch_qps": 32773.6, "p50_ms": 0.475, "p95_ms": 0.669},
+    {"nprobe": 128, "recall10": 0.9999, "batch_qps": 8817.3, "p50_ms": 0.617, "p95_ms": 0.821}]},
+  "faiss_cpu_hnsw": {"build_s": 318.47, "threads": 12, "runs": [
+    {"ef": 40, "recall10": 0.6948, "batch_qps": 5571.4, "p50_ms": 1.229, "p95_ms": 1.996},
+    {"ef": 100, "recall10": 0.8599, "batch_qps": 2724.2, "p50_ms": 2.495, "p95_ms": 4.152},
+    {"ef": 200, "recall10": 0.9138, "batch_qps": 1456.9, "p50_ms": 3.848, "p95_ms": 6.397},
+    {"ef": 400, "recall10": 0.9365, "batch_qps": 1120.6, "p50_ms": 5.756, "p95_ms": 9.127}]},
+  "ruvector_hnsw": {"build_s": 633.14, "runs": [
+    {"ef": 40, "recall10": 0.6592, "sequential_qps": 777.1, "p50_ms": 1.197, "p95_ms": 1.892},
+    {"ef": 100, "recall10": 0.8386, "sequential_qps": 433.5, "p50_ms": 2.193, "p95_ms": 3.587},
+    {"ef": 200, "recall10": 0.9074, "sequential_qps": 286.6, "p50_ms": 3.350, "p95_ms": 5.308},
+    {"ef": 400, "recall10": 0.9345, "sequential_qps": 194.0, "p50_ms": 4.925, "p95_ms": 7.381}],
+   "note": "Python SDK search() is one query per call; no batch API"}
+ },
+ "gen_s": 45.7
+}

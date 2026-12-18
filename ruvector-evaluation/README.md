@@ -1,0 +1,66 @@
+# ruVector under test: claims, method and findings
+
+An independent, reproducible check of two claims about [ruVector](https://github.com/ruvnet/ruvector), tested at commit `36563ff` (ruvector-postgres 2.0.6, schema 0.3.0) against pgvector 0.8.1 on PostgreSQL 16. Tests ran December 2026.
+
+| Hypothesis | Verdict |
+| --- | --- |
+| **H1.** ruVector's hypergraph architecture lets a CPU do work that normally needs a GPU. | **Not supported.** Vector search in ruVector is standard HNSW; the hypergraph is a separate relationship store that search does not use. On the same machine with 1M vectors, an A100 GPU answered queries about 10× faster with higher recall. |
+| **H2.** ruVector is a drop-in replacement for pgvector and, thanks to the hypergraph, far more capable. | **Not supported.** 0 of 33 everyday pgvector statements ran unchanged (15 of 33 after renaming types and operator classes). At equal recall, pgvector was faster on synthetic and real data, and handled filtered queries better. ruVector does add genuinely useful extras (hyperbolic distance, graph functions). |
+
+## Headline numbers
+
+**Drop-in compatibility** (33 pgvector statements): pgvector 33/33, ruVector unchanged 0/33, ruVector after renames 15/33. Both extensions register an index method named `hnsw`, so they cannot be installed in the same database.
+
+**Speed at matched recall** (HNSW m 16, ef_construction 64, top 10, one client, 4-core cloud VM):
+
+| Data | pgvector | ruVector | Index build |
+| --- | --- | --- | --- |
+| 100k synthetic 1,536-d | 2.4–3.6× faster | | 203 s vs 587 s |
+| 100k DBpedia OpenAI 1,536-d | 1.4–1.8× faster | | 141 s vs 441 s |
+| 990k DBpedia OpenAI 1,536-d | 20.4 ms @ 0.981 | 32.8 ms @ 0.981 | 67 min vs 132 min |
+
+**Filtered search** (category filter matching about 5% of rows): at 100k ruVector returned fewer than 10 results for 485 of 500 queries at ef 40 (recall 0.49); pgvector's planner used an exact scan (recall 1.0). At 990k both engines fall short by default (pgvector 0.20, ruVector 0.50); pgvector's `hnsw.iterative_scan = relaxed_order` restores 0.94, and ruVector needs ef 400 (0.97 at about 29 ms).
+
+**GPU versus CPU** (Colab A100, 1M synthetic 1,536-d, 1,000 queries):
+
+| Engine | Recall@10 | p50 | Build |
+| --- | --- | --- | --- |
+| FAISS GPU IVF (nprobe 32) | 0.987 | 0.48 ms | 7.9 s |
+| FAISS CPU HNSW (ef 400) | 0.937 | 5.76 ms | 318 s |
+| ruVector HNSW (ef 400) | 0.935 | 4.93 ms | 633 s |
+
+ruVector is a competitive CPU engine (slightly faster than FAISS HNSW here), not a GPU substitute.
+
+**Research modules** (standalone Rust crates, called from a Rust harness, 100k DBpedia):
+- ACORN filtered search: recall 0.15–0.29 at 1% and 10% filters, almost insensitive to ef; build about 25 min (all-pairs). pgvector: recall 1.0 at 6.8 ms.
+- GNN reranking after RaBitQ: +0.02 recall at most, 6–23 ms extra. Exact reranking of the same shortlist: 0.57 → 0.96. pgvector `binary_quantize` + exact rerank: 0.984 at 5.6 ms.
+- None of ACORN, RaBitQ or the GNN reranker is reachable from ruvector-postgres yet.
+
+**Hierarchies** (WordNet): Poincaré embeddings preserve the mammal taxonomy far better than Euclidean ones (MAP 0.925 vs 0.350 at 10 dims), but that gain comes from training, outside either database. ruVector's native Poincaré distance is 9–13× faster than a SQL function; neither database can index it. ruVector's Cypher works for one hop; multi-hop and variable-length patterns returned empty results.
+
+## Positioning advice in brief
+
+Lead with what holds up: a fast Rust CPU vector engine, hyperbolic and graph functions inside Postgres, and one codebase from server to WASM and edge. Stop saying "drop-in pgvector replacement" and "hypergraph does GPU work". Before marketing those, rename the index method, add pgvector-compatible names, fix filtered search, and benchmark against real pgvector rather than a brute-force loop. The full argument is in the story page.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `scripts/` | Synthetic data generator, pgvector/ruVector benchmark, compatibility suite, WordNet scripts |
+| `results/synthetic/` | Synthetic 100k, compatibility and mammal-hierarchy results (JSON) |
+| `real-data/scripts/` | DBpedia prep, 1M runs, filter tests, Rust harness for ACORN and reranking, full WordNet |
+| `real-data/results/` | Real-data results (JSON and text) |
+| `gpu/` | `run_gpu_bench.sh` and `gpu_vs_cpu_bench.py` for the GPU vs CPU run (works on Colab or vast.ai) |
+| `results/gpu-colab/` | Colab A100 results |
+| `story/` | Scrollytelling page source and the CSVs behind its charts |
+
+## Reproducing
+
+1. Build PostgreSQL 16, pgvector 0.8.1 and ruvector-postgres (pgrx 0.12.9) in separate databases; copy `crates/ruvector-postgres/sql/ruvector--0.3.0.sql` into the extension directory before `CREATE EXTENSION ruvector`.
+2. Synthetic: `python scripts/gen_data.py`, then `python scripts/bench.py pgv|ruv ...` and `python scripts/compat.py [--renamed]`.
+3. Real data: `real-data/scripts/prep_dbpedia.py` pulls `KShivendu/dbpedia-entities-openai-1M` from Hugging Face; `run1m.sh` and `run_rest.sh` show the order used. Paths in the shell scripts are those of our machine; adjust them.
+4. GPU: `N=1000000 bash gpu/run_gpu_bench.sh` on a CUDA machine.
+
+## Caveats
+
+Each configuration ran once with a single client; absolute timings depend on hardware, ratios are the point. Filters used a synthetic category column. ruVector changes quickly, and later releases may behave differently. This is an independent evaluation, not affiliated with the ruVector project.

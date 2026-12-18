@@ -1,0 +1,77 @@
+{
+ "plan": "Limit  (cost=3252.49..4419.40 rows=10 width=12)\n  ->  Index Scan using items_hnsw on items  (cost=3252.49..5860321.48 rows=50193 width=12)\n        ",
+ "runs": [
+  {
+   "ef": 40,
+   "iterative": "off",
+   "recall10": 0.2048,
+   "p50_ms": 4.195710499971028,
+   "p95_ms": 6.48038450030981,
+   "queries_with_fewer_than_10": 500
+  },
+  {
+   "ef": 40,
+   "iterative": "relaxed_order",
+   "recall10": 0.939,
+   "p50_ms": 11.067194499901234,
+   "p95_ms": 20.007093250433172,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 40,
+   "iterative": "strict_order",
+   "recall10": 0.8784000000000001,
+   "p50_ms": 11.462861499694554,
+   "p95_ms": 21.815675750485752,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 100,
+   "iterative": "off",
+   "recall10": 0.498,
+   "p50_ms": 6.310500999916258,
+   "p95_ms": 9.00734500010003,
+   "queries_with_fewer_than_10": 486
+  },
+  {
+   "ef": 100,
+   "iterative": "relaxed_order",
+   "recall10": 0.9444,
+   "p50_ms": 12.085889500212943,
+   "p95_ms": 21.4090553499318,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 100,
+   "iterative": "strict_order",
+   "recall10": 0.9104,
+   "p50_ms": 12.426886000412196,
+   "p95_ms": 22.631731050614686,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 400,
+   "iterative": "off",
+   "recall10": 0.9620000000000001,
+   "p50_ms": 16.760526999860303,
+   "p95_ms": 23.970073799910082,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 400,
+   "iterative": "relaxed_order",
+   "recall10": 0.9620000000000001,
+   "p50_ms": 17.75220099989383,
+   "p95_ms": 25.25215615019078,
+   "queries_with_fewer_than_10": 0
+  },
+  {
+   "ef": 400,
+   "iterative": "strict_order",
+   "recall10": 0.9620000000000001,
+   "p50_ms": 18.406123499971727,
+   "p95_ms": 25.42889139986072,
+   "queries_with_fewer_than_10": 0
+  }
+ ]
+}
