@@ -1,0 +1,13 @@
+[pgvector s1] ep   0 mem      0 train 0.06 unseen 0.03 laps 0/18 knn p50 0.075ms 0s
+[pgvector s1] ep  25 mem   1990 train 0.13 unseen 0.16 laps 0/18 knn p50 0.168ms 1s
+[pgvector s1] ep  50 mem   4173 train 0.30 unseen 0.22 laps 1/18 knn p50 0.131ms 3s
+[pgvector s1] ep  75 mem   7457 train 0.38 unseen 0.22 laps 1/18 knn p50 0.139ms 5s
+[pgvector s1] ep 100 mem  10851 train 0.28 unseen 0.55 laps 1/18 knn p50 0.151ms 7s
+[pgvector s1] ep 125 mem  14174 train 0.45 unseen 0.34 laps 3/18 knn p50 0.149ms 10s
+[pgvector s1] ep 150 mem  17353 train 0.28 unseen 0.20 laps 1/18 knn p50 0.156ms 12s
+[pgvector s1] ep 175 mem  20080 train 0.61 unseen 0.39 laps 4/18 knn p50 0.166ms 14s
+[pgvector s1] ep 200 mem  23192 train 0.39 unseen 0.26 laps 0/18 knn p50 0.187ms 17s
+[pgvector s1] ep 225 mem  27278 train 0.38 unseen 0.22 laps 1/18 knn p50 0.172ms 20s
+[pgvector s1] ep 250 mem  30149 train 0.26 unseen 0.34 laps 0/18 knn p50 0.170ms 22s
+[pgvector s1] ep 275 mem  33289 train 0.50 unseen 0.29 laps 2/18 knn p50 0.216ms 25s
+[pgvector s1] ep 300 mem  36330 train 0.25 unseen 0.51 laps 0/18 knn p50 0.193ms 28s

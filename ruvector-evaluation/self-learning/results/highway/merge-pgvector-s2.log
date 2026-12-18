@@ -1,0 +1,7 @@
+[merge pgvector s2] ep   0 mem      0 return 7.3 crash 1.00 1s
+[merge pgvector s2] ep  25 mem    289 return 12.9 crash 1.00 7s
+[merge pgvector s2] ep  50 mem    623 return 12.5 crash 1.00 13s
+[merge pgvector s2] ep  75 mem    998 return 13.1 crash 1.00 20s
+[merge pgvector s2] ep 100 mem   1367 return 12.4 crash 1.00 27s
+[merge pgvector s2] ep 125 mem   1732 return 10.5 crash 1.00 34s
+[merge pgvector s2] ep 150 mem   2092 return 13.0 crash 1.00 41s

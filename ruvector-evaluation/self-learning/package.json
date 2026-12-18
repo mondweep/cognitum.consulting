@@ -1,0 +1,10 @@
+{
+  "name": "self-learning-eval",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ruvector/sona": "0.1.13",
+    "pg": "^8.13.0",
+    "ruvector": "0.3.29"
+  }
+}

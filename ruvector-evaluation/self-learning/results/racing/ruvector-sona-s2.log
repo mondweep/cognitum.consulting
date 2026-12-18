@@ -1,0 +1,13 @@
+[ruvector-sona s2] ep   0 mem      0 train 0.06 unseen 0.03 laps 0/18 knn p50 0.018ms 0s
+[ruvector-sona s2] ep  25 mem   2032 train 0.18 unseen 0.16 laps 0/18 knn p50 0.053ms 0s
+[ruvector-sona s2] ep  50 mem   4127 train 0.21 unseen 0.09 laps 0/18 knn p50 0.074ms 0s
+[ruvector-sona s2] ep  75 mem   5948 train 0.27 unseen 0.40 laps 2/18 knn p50 0.062ms 1s
+[ruvector-sona s2] ep 100 mem   9623 train 0.47 unseen 0.36 laps 3/18 knn p50 0.066ms 2s
+[ruvector-sona s2] ep 125 mem  12645 train 0.37 unseen 0.17 laps 1/18 knn p50 0.069ms 2s
+[ruvector-sona s2] ep 150 mem  17667 train 0.21 unseen 0.32 laps 2/18 knn p50 0.066ms 3s
+[ruvector-sona s2] ep 175 mem  20474 train 0.31 unseen 0.18 laps 1/18 knn p50 0.068ms 4s
+[ruvector-sona s2] ep 200 mem  24302 train 0.27 unseen 0.48 laps 2/18 knn p50 0.069ms 5s
+[ruvector-sona s2] ep 225 mem  27837 train 0.30 unseen 0.25 laps 0/18 knn p50 0.074ms 5s
+[ruvector-sona s2] ep 250 mem  31729 train 0.39 unseen 0.30 laps 2/18 knn p50 0.075ms 6s
+[ruvector-sona s2] ep 275 mem  35132 train 0.39 unseen 0.19 laps 0/18 knn p50 0.077ms 7s
+[ruvector-sona s2] ep 300 mem  38260 train 0.41 unseen 0.27 laps 2/18 knn p50 0.074ms 7s

@@ -1,0 +1,7 @@
+[merge ruvector-sona s1] ep   0 mem      0 return 7.3 crash 1.00 1s
+[merge ruvector-sona s1] ep  25 mem    275 return 10.0 crash 1.00 6s
+[merge ruvector-sona s1] ep  50 mem    601 return 11.6 crash 1.00 11s
+[merge ruvector-sona s1] ep  75 mem    934 return 11.6 crash 1.00 17s
+[merge ruvector-sona s1] ep 100 mem   1271 return 11.8 crash 1.00 23s
+[merge ruvector-sona s1] ep 125 mem   1626 return 11.9 crash 1.00 29s
+[merge ruvector-sona s1] ep 150 mem   1963 return 11.7 crash 1.00 35s

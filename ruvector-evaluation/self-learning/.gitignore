@@ -1,0 +1,4 @@
+node_modules/
+*.db
+clinc/data/
+banking77/data/

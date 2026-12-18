@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch the agent learn: racing and driving</title>
+<meta name="claude:search" content="An interactive companion to a study of whether vector databases learn with use. A racing agent and a driving agent learn from memory stored in four options (exact search, pgvector, ruVector, ruVector with SONA), run live in the browser with WebAssembly and Pyodide, or replayed from recorded server runs. Viewers start runs, watch cars on circuits and roads, and compare learning curves with the published numbers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5f6b,#a3a5b8);--line:light-dark(#dcdde3,#2a2c40);--card:light-dark(#f4f5f8,#151728);--acc:light-dark(#1d2bd8,#8e98ff);--warn:light-dark(#8a4b00,#ffc173);--warnbg:light-dark(#fff4e0,#2a2112);
+--exact:light-dark(#4b4f5e,#c3c6d4);--pgvector:light-dark(#1d6fd8,#6fb0ff);--ruvector:light-dark(#d4561c,#ff8f57);--ruvector-sona:light-dark(#8a3ffc,#be95ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.4vw,36px);margin-top:.2em}h3{font-size:21px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:36px 0 18px;border-bottom:1px solid var(--line)}
+.lead{font-size:18px;max-width:70ch;color:var(--ink)}
+.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px 0;font-size:15px;white-space:nowrap}.scroll a{flex:none}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+p{max-width:72ch}
+.note{background:var(--warnbg);border-inline-start:4px solid var(--warn);padding:14px 18px;margin:16px 0;max-width:none}
+.note strong{color:var(--warn)}
+.ctrls{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:14px 0}
+.ctrls label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px}
+button{cursor:pointer;font-weight:600}
+button.go{background:var(--acc);color:#fff;border-color:var(--acc)}
+:root[data-theme=dark] button.go{color:#0d0e18}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) button.go{color:#0d0e18}}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:120px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.panel{background:var(--card);border-radius:12px;padding:12px}
+.panel canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:8px;background:light-dark(#2f5d34,#17301b)}
+.panel.off{opacity:.45}
+.panel h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:14px;margin-top:8px}
+.stats b{font-size:20px;font-weight:600;display:block;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+.chart{width:100%;height:300px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc);width:0}
+#drive-canvas{width:100%;height:min(62vh,520px);display:block;border-radius:12px;background:light-dark(#3d6b42,#16291a)}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;font-weight:500;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--card);padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}
+.status{font-size:15px;min-height:1.5em}
+.err{color:light-dark(#b0001e,#ff8a9a)}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Watch the agent learn, and check it yourself</h1>
+    <p class="lead">This is the working companion to Chapters 9 and 10 of <a href="https://claude.ai/artifact/CoxVrEr2sb7ikWfunZBnvA#self-learning">ruVector under test</a>. Each agent learns only from a memory of past moments, kept in one of four stores. You can rerun the experiment in this browser tab and compare it with the published numbers. Nothing is sent to a server.</p>
+    <nav class="scroll" aria-label="Sections"><a href="#racing">Chapter 9: racing, live</a><a href="#driving">Chapter 10: driving, live or replay</a><a href="#differences">Why numbers can differ</a><a href="#verify">Verify it yourself</a></nav>
+    <div class="note"><strong>Live and replay, and why they can differ.</strong> A <b>live</b> run really happens here, as you watch. It uses browser builds of the stores and, in Chapter 10, Python compiled to WebAssembly (Pyodide). A <b>replay</b> shows drives recorded on our server. With the exact-search option, a live run follows the published run closely. With the three HNSW options, expect a curve in the same range but not identical, because HNSW search is approximate and two runs of it differ even on the same machine. None of these differences changes the finding: all four stores learn by about the same amount. <a href="#differences">Full explanation</a>.</div>
+  </div>
+</header>
+
+<section id="racing">
+  <div class="wrap">
+    <h2>Chapter 9: a racing agent learns six circuits</h2>
+    <p>The car has nine distance sensors and picks one of nine actions (steer left, straight or right, combined with brake, coast or accelerate). At each moment it looks up the 12 most similar moments in its memory and repeats what went best. It trains on four circuits. Two circuits, hairpins and cone-twister, are never driven in training. Every 25 episodes it drives all six from three grid slots with no exploration, and that is what the chart measures.</p>
+    <p class="small">This chapter is fully live. The simulator is the same JavaScript file as in the repository, so no replay is needed. The dashed lines are the published run for the same seed.</p>
+    <div class="ctrls">
+      <div><div class="small" style="margin-bottom:4px">Stores to run (tap to include or leave out)</div><div class="chips" id="r-stores"></div></div>
+      <label>Seed (published runs used 1 to 8)<select id="r-seed"></select></label>
+      <label>Length<select id="r-len"><option value="300">Full, 300 episodes (as published)</option><option value="100">Quick, 100 episodes</option></select></label>
+      <label>Circuit to watch<select id="r-circuit"></select></label>
+      <label>Checkpoint to watch<select id="r-ckpt"><option value="latest">Latest</option></select></label>
+      <button class="go" id="r-run">Run the selected stores</button>
+      <button id="r-stop" disabled>Stop the run</button>
+      <button id="r-pause">Pause the cars</button>
+    </div>
+    <div id="r-offsite" class="note" hidden><strong>On this page only exact search can run.</strong> The page's sandbox blocks the WebAssembly files that pgvector, ruVector and ruVector + SONA need. <a href="https://mondweep.github.io/cognitum.consulting/#racing">Run all four in the full version</a>, served from the project's public repository with the same code, or run it on your own computer as described under <a href="#verify">Verify it yourself</a>.</div>
+    <p class="status small" id="r-status">Pick the stores you want to show, then press Run. On a laptop a full run takes under a minute; pgvector, which runs a whole Postgres database in the tab, is the slowest. You can stop a run at any time. Once it finishes, the cars keep replaying their drive from the latest checkpoint: pick an earlier checkpoint to see how the driving improved.</p>
+    <div class="grid4" id="r-panels"></div>
+    <div class="ctrls" style="margin-top:22px">
+      <div class="seg" role="group" aria-label="Which circuits to chart"><button id="r-m-train" aria-pressed="true">Training circuits</button><button id="r-m-held" aria-pressed="false">Unseen circuits</button></div>
+    </div>
+    <div class="legend" id="r-legend"></div>
+    <svg class="chart" id="r-chart" role="img" aria-label="Share of a lap completed against training episodes, live and published"></svg>
+    <p class="small">When SONA's learned adjustment stays at zero, ruVector and ruVector + SONA make identical choices, so their lines lie on top of each other.</p>
+  </div>
+</section>
+
+<section id="driving">
+  <div class="wrap">
+    <h2>Chapter 10: the same agent on public driving tests</h2>
+    <p>These are four scenarios from <a href="https://github.com/Farama-Foundation/HighwayEnv">highway-env</a>, an open-source driving simulator from the Farama Foundation: a racetrack (with an oval track it never trains on), a busy highway, a motorway merge and a roundabout. The score is the simulator's own reward for a drive, where higher is better.</p>
+    <div class="ctrls">
+      <div class="seg" role="group" aria-label="Mode"><button id="d-live" aria-pressed="true">Live in this tab</button><button id="d-replay" aria-pressed="false">Replay</button></div>
+      <label>Scenario<select id="d-scen"><option value="racetrack">Racetrack</option><option value="highway">Highway</option><option value="merge">Merge</option><option value="roundabout">Roundabout</option></select></label>
+      <label>Store<select id="d-arm"></select></label>
+    </div>
+    <div id="d-offsite" class="note" hidden><strong>Live Python runs open in a second copy of this page.</strong> This copy cannot ship the simulator's Python packages, so the live Chapter 10 run is in the copy served straight from the project's public repository. It has the same code, plus the official highway-env and gymnasium wheels from PyPI. <a id="d-offsite-link" href="https://mondweep.github.io/cognitum.consulting/#driving">Open the live version</a>. You can also run it on your own computer: download the <code>docs</code> folder of the repository, run <code>python3 -m http.server</code> inside it, and open <code>localhost:8000</code>.</div>
+    <div id="d-live-ctrls" class="ctrls">
+      <label>Seed (published runs used 1 to 4)<select id="d-seed"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <label>Length<select id="d-len"><option value="1">Quick (about a minute on a laptop)</option><option value="0">Full, as published (several minutes)</option></select></label>
+      <button class="go" id="d-run">Run live</button>
+      <button id="d-stop" disabled>Stop</button>
+    </div>
+    <p class="status small" id="d-status">The first live run downloads Python and the simulator, about 25 MB, then your browser keeps them.</p>
+    <div class="bar" aria-hidden="true"><i id="d-bar"></i></div>
+    <div class="two" style="margin-top:14px">
+      <div>
+        <canvas id="drive-canvas" aria-label="Top-down view of the drive"></canvas>
+        <div class="ctrls">
+          <button id="d-play">Pause</button>
+          <label>Speed<select id="d-speed"><option value="1">Real time</option><option value="2" selected>2×</option><option value="4">4×</option></select></label>
+        </div>
+      </div>
+      <div>
+        <h3>Drive shown</h3>
+        <div class="small">Checkpoint</div><div class="chips" id="d-ckpt"></div>
+        <div class="small" style="margin-top:10px">Track</div><div class="chips" id="d-env"></div>
+        <div class="stats" id="d-hud"></div>
+        <p class="small" id="d-note"></p>
+      </div>
+    </div>
+    <div class="legend" id="d-legend"></div>
+    <svg class="chart" id="d-chart" role="img" aria-label="Score per drive against training episodes"></svg>
+  </div>
+</section>
+
+<section id="differences">
+  <div class="wrap">
+    <h2>Live, replayed and published: what differs and why</h2>
+    <table class="stack">
+      <thead><tr><th>What you see</th><th>What runs</th><th>Memory stores</th><th>Should it match the published numbers?</th></tr></thead>
+      <tbody>
+        <tr><td>Published results (the story)</td><td>Node.js and Python on a Linux server, 8 seeds for racing and 4 for driving</td><td>Native packages: pgvector 0.6.0 in Postgres 16, ruvector 0.3.29, @ruvector/sona 0.1.13</td><td>This is the reference.</td></tr>
+        <tr><td>Chapter 9 live</td><td>The same simulator and agent code in your browser, with the same seeds and settings</td><td>Browser builds: pgvector 0.8.7 inside PGlite 0.6.3 (Postgres compiled to WebAssembly), @ruvector/wasm 0.2.1, and SONA from @ruvector/edge-full 0.1.2</td><td>Exact search: yes, step for step. HNSW options: same range, not identical, because the browser builds differ from the server ones and HNSW search is approximate.</td></tr>
+        <tr><td>Chapter 10 live</td><td>The real highway-env 1.12.2 and gymnasium 1.4.0 in Python (their unchanged source files from PyPI), run by Pyodide 314.0.8. numpy and pandas are Pyodide's builds, a different version from the server's. pygame and matplotlib are replaced with empty stand-ins because the page draws the cars itself; they never affect the physics.</td><td>The same browser builds as Chapter 9</td><td>Exact search: very close, though small floating-point differences between numpy versions can add up over long drives. HNSW options: same range, not identical. Quick runs are shorter, so compare their shape, not their final value.</td></tr>
+        <tr><td>Chapter 10 replay</td><td>Drives recorded on our server by rerunning seed 1 with recording switched on, shown at the first, middle and last checkpoint</td><td>The native server packages</td><td>Exact search reproduced the published run exactly. The HNSW options came out slightly different from the published seed-1 run, for the same reason as above.</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:18px">In our own test of this page, a full-length live racetrack run with exact search matched the published seed-1 run at every checkpoint, and so did the racing chapter. Live pgvector runs in the browser varied from one run to the next, as HNSW runs do.</p>
+    <p><b>What the page downloads:</b> Python, numpy and pandas from Pyodide's official copy on cdn.jsdelivr.net, and PGlite with pgvector from the same site's npm mirror. The racing simulator, the agent, the ruVector WebAssembly files and the recorded data come with this page.</p>
+    <p><b>What stays the same everywhere:</b> every store improves at about the same rate, because the learning happens in the agent's memory of past outcomes, not inside the store. In the browser, SONA's learned adjustment stays at or near zero, just as on the server. The panels show it as "SONA shift". Speed numbers from your browser cannot be compared with the server's.</p>
+  </div>
+</section>
+
+<section id="verify">
+  <div class="wrap">
+    <h2>Verify it yourself</h2>
+    <p>The full experiment, results and the scripts that recorded these replays are public at <a href="https://github.com/mondweep/cognitum.consulting/tree/main/ruvector-evaluation/self-learning">github.com/mondweep/cognitum.consulting</a> (folder <code>ruvector-evaluation/self-learning</code>). The commands below rerun it on your own machine; each run writes its results to <code>results/</code>.</p>
+    <pre><code>node racing/run.mjs exact 1 300 25            # one racing run: store, seed, episodes, check every
+python3 highway/run.py racetrack exact 1       # one driving run: scenario, store, seed
+RECORD=1 python3 highway/run.py racetrack exact 1   # same, also saves drives like the replay</code></pre>
+    <p>pgvector runs need a local Postgres with the pgvector extension. Set <code>PGUSER</code> and <code>PGDATABASE</code> to point at it.</p>
+  </div>
+</section>
+<footer><div class="wrap">The racing simulator is original to this study. highway-env and gymnasium are by the Farama Foundation (MIT licence). Pyodide, PGlite and pgvector are open-source projects. ruVector's WebAssembly packages are by ruv.io. This page runs everything in your browser.</div></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

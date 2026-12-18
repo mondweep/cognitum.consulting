@@ -1,0 +1,13 @@
+[exact s3] ep   0 mem      0 train 0.06 unseen 0.03 laps 0/18 knn p50 0.000ms 0s
+[exact s3] ep  25 mem   2282 train 0.56 unseen 0.25 laps 3/18 knn p50 0.027ms 0s
+[exact s3] ep  50 mem   5327 train 0.55 unseen 0.35 laps 4/18 knn p50 0.059ms 0s
+[exact s3] ep  75 mem   9035 train 0.27 unseen 0.23 laps 0/18 knn p50 0.098ms 1s
+[exact s3] ep 100 mem  12081 train 0.27 unseen 0.24 laps 0/18 knn p50 0.130ms 1s
+[exact s3] ep 125 mem  16113 train 0.36 unseen 0.24 laps 0/18 knn p50 0.174ms 2s
+[exact s3] ep 150 mem  19217 train 0.48 unseen 0.27 laps 3/18 knn p50 0.206ms 3s
+[exact s3] ep 175 mem  22073 train 0.36 unseen 0.18 laps 1/18 knn p50 0.235ms 5s
+[exact s3] ep 200 mem  24892 train 0.33 unseen 0.35 laps 1/18 knn p50 0.265ms 6s
+[exact s3] ep 225 mem  27905 train 0.45 unseen 0.34 laps 3/18 knn p50 0.313ms 8s
+[exact s3] ep 250 mem  31893 train 0.53 unseen 0.46 laps 0/18 knn p50 0.352ms 10s
+[exact s3] ep 275 mem  34711 train 0.39 unseen 0.29 laps 3/18 knn p50 0.373ms 12s
+[exact s3] ep 300 mem  37342 train 0.50 unseen 0.41 laps 1/18 knn p50 0.414ms 14s

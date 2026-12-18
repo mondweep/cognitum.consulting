@@ -1,0 +1,7 @@
+[racetrack exact s4] ep   0 mem      0 return 40.8 crash 1.00 unseen 35.8 3s
+[racetrack exact s4] ep  20 mem    752 return 46.1 crash 1.00 unseen 88.8 16s
+[racetrack exact s4] ep  40 mem   1803 return 80.2 crash 0.75 unseen 30.5 35s
+[racetrack exact s4] ep  60 mem   3243 return 85.4 crash 1.00 unseen 106.2 60s
+[racetrack exact s4] ep  80 mem   5390 return 74.2 crash 1.00 unseen 137.8 96s
+[racetrack exact s4] ep 100 mem   7377 return 89.5 crash 0.75 unseen 131.0 133s
+[racetrack exact s4] ep 120 mem  10230 return 116.2 crash 0.50 unseen 137.0 186s

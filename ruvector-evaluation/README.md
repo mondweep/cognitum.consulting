@@ -64,3 +64,7 @@ Lead with what holds up: a fast Rust CPU vector engine, hyperbolic and graph fun
 ## Caveats
 
 Each configuration ran once with a single client; absolute timings depend on hardware, ratios are the point. Filters used a synthetic category column. ruVector changes quickly, and later releases may behave differently. This is an independent evaluation, not affiliated with the ruVector project.
+
+## Hypothesis 3: does ruVector learn with use?
+
+**H3.** ruVector's self-learning (SONA) makes it better and faster the more it is used, beyond pgvector. **Not supported.** Agents improved by the same amount on every store (pgvector, ruVector, ruVector + SONA, brute force) on a racing simulator, four highway-env driving scenarios, and the CLINC150 and Banking77 feedback streams; SONA's learned adjustment stayed around 1e-5, and repeated use brought no speed-up. Code, results and method: [`self-learning/`](self-learning/). An interactive browser demo of the racing and driving chapters is in [`docs/`](../docs/) at the repository root.

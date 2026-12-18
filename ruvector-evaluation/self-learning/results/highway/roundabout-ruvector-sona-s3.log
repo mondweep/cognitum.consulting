@@ -1,0 +1,7 @@
+[roundabout ruvector-sona s3] ep   0 mem      0 return 6.2 crash 0.62 1s
+[roundabout ruvector-sona s3] ep  25 mem    183 return 6.7 crash 0.62 7s
+[roundabout ruvector-sona s3] ep  50 mem    430 return 8.5 crash 0.38 15s
+[roundabout ruvector-sona s3] ep  75 mem    646 return 6.3 crash 0.62 21s
+[roundabout ruvector-sona s3] ep 100 mem    884 return 10.0 crash 0.12 29s
+[roundabout ruvector-sona s3] ep 125 mem   1143 return 9.6 crash 0.12 37s
+[roundabout ruvector-sona s3] ep 150 mem   1384 return 9.2 crash 0.25 44s

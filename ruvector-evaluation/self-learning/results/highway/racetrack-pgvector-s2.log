@@ -1,0 +1,7 @@
+[racetrack pgvector s2] ep   0 mem      0 return 42.7 crash 1.00 unseen 37.8 7s
+[racetrack pgvector s2] ep  20 mem    471 return 15.1 crash 1.00 unseen 88.9 25s
+[racetrack pgvector s2] ep  40 mem   1472 return 74.2 crash 0.75 unseen 111.5 59s
+[racetrack pgvector s2] ep  60 mem   2651 return 78.6 crash 0.75 unseen 49.8 79s
+[racetrack pgvector s2] ep  80 mem   4299 return 93.5 crash 0.75 unseen 119.3 109s
+[racetrack pgvector s2] ep 100 mem   6661 return 96.7 crash 0.75 unseen 117.3 146s
+[racetrack pgvector s2] ep 120 mem   9159 return 101.6 crash 0.50 unseen 118.6 185s

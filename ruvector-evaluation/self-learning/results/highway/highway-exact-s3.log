@@ -1,0 +1,7 @@
+[highway exact s3] ep   0 mem      0 return 10.8 crash 1.00 2s
+[highway exact s3] ep  25 mem    431 return 17.5 crash 0.38 13s
+[highway exact s3] ep  50 mem    955 return 22.0 crash 0.00 26s
+[highway exact s3] ep  75 mem   1416 return 16.2 crash 0.38 37s
+[highway exact s3] ep 100 mem   1984 return 19.0 crash 0.25 50s
+[highway exact s3] ep 125 mem   2547 return 19.7 crash 0.12 63s
+[highway exact s3] ep 150 mem   3135 return 17.8 crash 0.25 76s

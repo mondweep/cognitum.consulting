@@ -1,0 +1,7 @@
+[racetrack ruvector-sona s2] ep   0 mem      0 return 42.7 crash 1.00 unseen 37.8 3s
+[racetrack ruvector-sona s2] ep  20 mem    657 return 40.7 crash 1.00 unseen 87.1 16s
+[racetrack ruvector-sona s2] ep  40 mem   1401 return 71.3 crash 1.00 unseen 115.2 31s
+[racetrack ruvector-sona s2] ep  60 mem   2908 return 86.4 crash 1.00 unseen 110.0 56s
+[racetrack ruvector-sona s2] ep  80 mem   5178 return 99.7 crash 0.50 unseen 99.5 90s
+[racetrack ruvector-sona s2] ep 100 mem   7211 return 101.2 crash 0.50 unseen 121.3 122s
+[racetrack ruvector-sona s2] ep 120 mem   9541 return 90.7 crash 1.00 unseen 91.9 155s

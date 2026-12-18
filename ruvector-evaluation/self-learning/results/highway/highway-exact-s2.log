@@ -1,0 +1,7 @@
+[highway exact s2] ep   0 mem      0 return 9.2 crash 1.00 2s
+[highway exact s2] ep  25 mem    386 return 15.2 crash 0.38 11s
+[highway exact s2] ep  50 mem    959 return 10.2 crash 0.88 23s
+[highway exact s2] ep  75 mem   1477 return 14.0 crash 0.50 34s
+[highway exact s2] ep 100 mem   1990 return 14.2 crash 0.50 46s
+[highway exact s2] ep 125 mem   2547 return 19.6 crash 0.12 59s
+[highway exact s2] ep 150 mem   3103 return 20.6 crash 0.25 73s

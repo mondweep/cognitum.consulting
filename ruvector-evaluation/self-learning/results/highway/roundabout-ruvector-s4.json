@@ -1,0 +1,476 @@
+{
+ "scenario": "roundabout",
+ "kind": "ruvector",
+ "seed": 4,
+ "backend": "ruVector HNSW",
+ "version": "0.3.29",
+ "sona": null,
+ "K": 12,
+ "GAMMA": 0.9,
+ "evals": [
+  {
+   "episode": 0,
+   "memSize": 0,
+   "ret": 6.588541666666668,
+   "crashRate": 0.625,
+   "unseenRet": null,
+   "knnMsP50": 0.203985,
+   "per": [
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 5.291666666666667,
+     "steps": 7,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 4.416666666666667,
+     "steps": 6,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.625000000000002,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.625000000000002,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.625000000000002,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 1.7916666666666667,
+     "steps": 3,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 5.291666666666667,
+     "steps": 7,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 7.041666666666668,
+     "steps": 9,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 25,
+   "memSize": 227,
+   "ret": 9.401041666666668,
+   "crashRate": 0.0,
+   "unseenRet": null,
+   "knnMsP50": 0.31014200000000003,
+   "per": [
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.875,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.5,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.916666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.25,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.291666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.125,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.25,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.0,
+     "steps": 11,
+     "crashed": false
+    }
+   ]
+  },
+  {
+   "episode": 50,
+   "memSize": 469,
+   "ret": 9.369791666666668,
+   "crashRate": 0.0,
+   "unseenRet": null,
+   "knnMsP50": 0.43289500000000003,
+   "per": [
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.125,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.375,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.083333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.583333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.916666666666666,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.0,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.416666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.458333333333334,
+     "steps": 11,
+     "crashed": false
+    }
+   ]
+  },
+  {
+   "episode": 75,
+   "memSize": 729,
+   "ret": 7.333333333333334,
+   "crashRate": 0.25,
+   "unseenRet": null,
+   "knnMsP50": 0.478924,
+   "per": [
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.041666666666666,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.083333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.083333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.416666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.791666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 1.9583333333333335,
+     "steps": 3,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 1.0,
+     "steps": 2,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.291666666666666,
+     "steps": 11,
+     "crashed": false
+    }
+   ]
+  },
+  {
+   "episode": 100,
+   "memSize": 963,
+   "ret": 8.385416666666668,
+   "crashRate": 0.125,
+   "unseenRet": null,
+   "knnMsP50": 0.631602,
+   "per": [
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.833333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.875,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.041666666666666,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.416666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.375,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.166666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 1.0,
+     "steps": 2,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.375,
+     "steps": 11,
+     "crashed": false
+    }
+   ]
+  },
+  {
+   "episode": 125,
+   "memSize": 1217,
+   "ret": 8.265625,
+   "crashRate": 0.25,
+   "unseenRet": null,
+   "knnMsP50": 0.28657750000000004,
+   "per": [
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.958333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.5,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 8.958333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 10.791666666666666,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.458333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 10.041666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 1.0,
+     "steps": 2,
+     "crashed": true
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 6.416666666666667,
+     "steps": 8,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 150,
+   "memSize": 1474,
+   "ret": 9.744791666666668,
+   "crashRate": 0.125,
+   "unseenRet": null,
+   "knnMsP50": 0.340026,
+   "per": [
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 10.125,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 10.208333333333334,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.25,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 10.5,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.75,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 9.791666666666668,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 10.25,
+     "steps": 11,
+     "crashed": false
+    },
+    {
+     "env": "roundabout-v1",
+     "unseen": false,
+     "ret": 8.083333333333334,
+     "steps": 10,
+     "crashed": true
+    }
+   ]
+  }
+ ],
+ "wallSeconds": 46.02481651306152,
+ "highway_env": "1.12.2"
+}

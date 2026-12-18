@@ -1,0 +1,13 @@
+[ruvector s6] ep   0 mem      0 train 0.06 unseen 0.03 laps 0/18 knn p50 0.015ms 0s
+[ruvector s6] ep  25 mem   1977 train 0.20 unseen 0.09 laps 0/18 knn p50 0.051ms 0s
+[ruvector s6] ep  50 mem   4650 train 0.42 unseen 0.32 laps 3/18 knn p50 0.056ms 1s
+[ruvector s6] ep  75 mem   6943 train 0.37 unseen 0.18 laps 1/18 knn p50 0.074ms 2s
+[ruvector s6] ep 100 mem  10454 train 0.54 unseen 0.26 laps 4/18 knn p50 0.109ms 4s
+[ruvector s6] ep 125 mem  13725 train 0.32 unseen 0.22 laps 1/18 knn p50 0.112ms 6s
+[ruvector s6] ep 150 mem  16100 train 0.47 unseen 0.14 laps 3/18 knn p50 0.117ms 7s
+[ruvector s6] ep 175 mem  19668 train 0.35 unseen 0.29 laps 1/18 knn p50 0.147ms 9s
+[ruvector s6] ep 200 mem  23487 train 0.32 unseen 0.22 laps 0/18 knn p50 0.126ms 11s
+[ruvector s6] ep 225 mem  26571 train 0.45 unseen 0.21 laps 1/18 knn p50 0.122ms 13s
+[ruvector s6] ep 250 mem  29386 train 0.37 unseen 0.21 laps 1/18 knn p50 0.124ms 15s
+[ruvector s6] ep 275 mem  32387 train 0.41 unseen 0.16 laps 2/18 knn p50 0.152ms 17s
+[ruvector s6] ep 300 mem  34776 train 0.44 unseen 0.29 laps 2/18 knn p50 0.149ms 19s

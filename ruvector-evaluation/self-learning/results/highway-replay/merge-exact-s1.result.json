@@ -1,0 +1,476 @@
+{
+ "scenario": "merge",
+ "kind": "exact",
+ "seed": 1,
+ "backend": "exact (brute force)",
+ "version": null,
+ "sona": null,
+ "K": 12,
+ "GAMMA": 0.9,
+ "evals": [
+  {
+   "episode": 0,
+   "memSize": 0,
+   "ret": 7.344372604083852,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.03184,
+   "per": [
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 4.243234567901235,
+     "steps": 5,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 5.973665453504667,
+     "steps": 7,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.399649977458406,
+     "steps": 12,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 4.192565296753544,
+     "steps": 5,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.399649977458406,
+     "steps": 12,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.399649977458406,
+     "steps": 12,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 4.099102353112988,
+     "steps": 5,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 6.047463229023169,
+     "steps": 7,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 25,
+   "memSize": 275,
+   "ret": 9.967920855318804,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.039039000000000004,
+   "per": [
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 4.234814814814815,
+     "steps": 5,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.503277050457168,
+     "steps": 15,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.091163006984347,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 4.180526310013717,
+     "steps": 5,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.091163006984347,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.17448824398563,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 8.881657834037245,
+     "steps": 12,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.586276575273159,
+     "steps": 16,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 50,
+   "memSize": 601,
+   "ret": 11.641110366821886,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.049999,
+   "per": [
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 10.958003182460644,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.190553682805579,
+     "steps": 16,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.374505296515489,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 10.015456117042133,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.345410207733401,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.616970901091594,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.572135114120563,
+     "steps": 16,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.05584843280568,
+     "steps": 16,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 75,
+   "memSize": 934,
+   "ret": 11.585909041022195,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.055703,
+   "per": [
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 10.0777234489933,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.487949374223332,
+     "steps": 15,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 9.235317778345738,
+     "steps": 12,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.372974755675212,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.850567105446954,
+     "steps": 17,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.535969407079875,
+     "steps": 16,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 100,
+   "memSize": 1263,
+   "ret": 11.272094759976472,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.0650985,
+   "per": [
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 8.958586437617885,
+     "steps": 12,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.542171003056716,
+     "steps": 15,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 7.782300384909948,
+     "steps": 10,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.091202288589509,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 11.878344883224733,
+     "steps": 17,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.797382623999844,
+     "steps": 15,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 125,
+   "memSize": 1616,
+   "ret": 12.736398270402873,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.080348,
+   "per": [
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.35577159967739,
+     "steps": 15,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.503277049077004,
+     "steps": 16,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.521898227628224,
+     "steps": 15,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.372974755675212,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.502302443449924,
+     "steps": 17,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.508191629302097,
+     "steps": 16,
+     "crashed": true
+    }
+   ]
+  },
+  {
+   "episode": 150,
+   "memSize": 1938,
+   "ret": 12.557886783591577,
+   "crashRate": 1.0,
+   "unseenRet": null,
+   "knnMsP50": 0.108242,
+   "per": [
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.367645472930498,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.503277049077004,
+     "steps": 16,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 10.44371880501639,
+     "steps": 12,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.063385229206569,
+     "steps": 13,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 12.50074747659967,
+     "steps": 14,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.80688571029784,
+     "steps": 17,
+     "crashed": true
+    },
+    {
+     "env": "merge-v1",
+     "unseen": false,
+     "ret": 13.71404929639807,
+     "steps": 16,
+     "crashed": true
+    }
+   ]
+  }
+ ],
+ "wallSeconds": 35.44450068473816,
+ "highway_env": "1.12.2"
+}

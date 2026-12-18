@@ -1,0 +1,7 @@
+[racetrack ruvector-sona s3] ep   0 mem      0 return 42.1 crash 1.00 unseen 39.4 3s
+[racetrack ruvector-sona s3] ep  20 mem    645 return 42.1 crash 1.00 unseen 111.8 17s
+[racetrack ruvector-sona s3] ep  40 mem   1466 return 68.5 crash 0.75 unseen 59.0 32s
+[racetrack ruvector-sona s3] ep  60 mem   3133 return 93.5 crash 0.50 unseen 120.4 61s
+[racetrack ruvector-sona s3] ep  80 mem   5040 return 82.9 crash 0.75 unseen 140.1 91s
+[racetrack ruvector-sona s3] ep 100 mem   7150 return 83.9 crash 0.75 unseen 143.6 124s
+[racetrack ruvector-sona s3] ep 120 mem   9343 return 94.8 crash 0.50 unseen 134.5 158s

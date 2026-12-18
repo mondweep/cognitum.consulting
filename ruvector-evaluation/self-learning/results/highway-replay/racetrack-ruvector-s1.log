@@ -1,0 +1,7 @@
+[racetrack ruvector s1] ep   0 mem      0 return 43.4 crash 1.00 unseen 38.7 3s
+[racetrack ruvector s1] ep  20 mem    772 return 74.5 crash 1.00 unseen 50.9 18s
+[racetrack ruvector s1] ep  40 mem   1582 return 65.1 crash 1.00 unseen 129.2 35s
+[racetrack ruvector s1] ep  60 mem   2560 return 75.3 crash 1.00 unseen 119.1 54s
+[racetrack ruvector s1] ep  80 mem   4569 return 74.2 crash 1.00 unseen 118.6 85s
+[racetrack ruvector s1] ep 100 mem   6560 return 96.2 crash 0.75 unseen 120.4 116s
+[racetrack ruvector s1] ep 120 mem   8260 return 90.2 crash 1.00 unseen 120.7 144s
