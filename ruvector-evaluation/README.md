@@ -1,11 +1,12 @@
 # ruVector under test: claims, method and findings
 
-An independent, reproducible check of two claims about [ruVector](https://github.com/ruvnet/ruvector), tested at commit `36563ff` (ruvector-postgres 2.0.6, schema 0.3.0) against pgvector 0.8.1 on PostgreSQL 16. Tests ran December 2026.
+An independent, reproducible check of three claims about [ruVector](https://github.com/ruvnet/ruvector), tested at commit `36563ff` (ruvector-postgres 2.0.6, schema 0.3.0) against pgvector 0.8.1 on PostgreSQL 16. Tests ran December 2026. The self-learning test (H3) used the ruVector Node package (`ruvector` 0.3.29, `@ruvector/sona` 0.1.13) against pgvector 0.6.0.
 
 | Hypothesis | Verdict |
 | --- | --- |
 | **H1.** ruVector's hypergraph architecture lets a CPU do work that normally needs a GPU. | **Not supported.** Vector search in ruVector is standard HNSW; the hypergraph is a separate relationship store that search does not use. On the same machine with 1M vectors, an A100 GPU answered queries about 10× faster with higher recall. |
 | **H2.** ruVector is a drop-in replacement for pgvector and, thanks to the hypergraph, far more capable. | **Not supported.** 0 of 33 everyday pgvector statements ran unchanged (15 of 33 after renaming types and operator classes). At equal recall, pgvector was faster on synthetic and real data, and handled filtered queries better. ruVector does add genuinely useful extras (hyperbolic distance, graph functions). |
+| **H3.** ruVector learns with use: the more it is used, the better and faster it gets, beyond pgvector. | **Not supported.** Agents and classifiers built on episodic memory improved with use by the same amount on every store (pgvector, ruVector, ruVector + SONA, brute force), on a racing simulator, four highway-env driving scenarios, and the CLINC150 and Banking77 feedback streams. SONA's learned adjustment stayed around 1e-5 and changed no prediction, and repeated queries were no faster or more accurate. |
 
 ## Headline numbers
 
@@ -38,9 +39,20 @@ ruVector is a competitive CPU engine (slightly faster than FAISS HNSW here), not
 
 **Hierarchies** (WordNet): Poincaré embeddings preserve the mammal taxonomy far better than Euclidean ones (MAP 0.925 vs 0.350 at 10 dims), but that gain comes from training, outside either database. ruVector's native Poincaré distance is 9–13× faster than a SQL function; neither database can index it. ruVector's Cypher works for one hop; multi-hop and variable-length patterns returned empty results.
 
+**Self-learning (H3)** (same agent code on four stores; full tables in [`self-learning/`](self-learning/)):
+
+| Test | pgvector | ruVector | ruVector + SONA | Brute force |
+| --- | --- | --- | --- | --- |
+| Racing simulator, share of lap completed, unseen circuits (8 seeds; 0.03 before training) | 0.38 | 0.33 | 0.36 | 0.36 |
+| CLINC150 held-out accuracy after 15,000 feedback items | 82.2% | 82.4% | 82.4% | 83.3% |
+| Banking77 held-out accuracy after 10,003 feedback items | 84.6% | 84.5% | 84.5% | 84.6% |
+| highway-env racetrack-oval return, unseen track (37.9 before training) | 111.8 | 124.3 | 124.4 | 126.0 |
+
+Differences between stores sit inside the 95% confidence intervals. The learning comes from storing and retrieving experience, which any vector store does. A logistic regression trained on the same CLINC150 feedback reached 90.4%. Over 5 repeated passes of 1,500 queries, recall and latency were flat for both stores (pgvector 0.979 recall, 0.47 ms; ruVector 0.984, 0.19 ms in process). An interactive demo of the racing and driving chapters is in [`docs/`](../docs/) at the repository root.
+
 ## Positioning advice in brief
 
-Lead with what holds up: a fast Rust CPU vector engine, hyperbolic and graph functions inside Postgres, and one codebase from server to WASM and edge. Stop saying "drop-in pgvector replacement" and "hypergraph does GPU work". Before marketing those, rename the index method, add pgvector-compatible names, fix filtered search, and benchmark against real pgvector rather than a brute-force loop. The full argument is in the story page.
+Lead with what holds up: a fast Rust CPU vector engine, hyperbolic and graph functions inside Postgres, and one codebase from server to WASM and edge. Stop saying "drop-in pgvector replacement", "hypergraph does GPU work" and "gets better the more you use it". Before marketing those, rename the index method, add pgvector-compatible names, fix filtered search, and benchmark against real pgvector rather than a brute-force loop. The full argument is in the story page.
 
 ## Layout
 
@@ -52,6 +64,7 @@ Lead with what holds up: a fast Rust CPU vector engine, hyperbolic and graph fun
 | `real-data/results/` | Real-data results (JSON and text) |
 | `gpu/` | `run_gpu_bench.sh` and `gpu_vs_cpu_bench.py` for the GPU vs CPU run (works on Colab or vast.ai) |
 | `results/gpu-colab/` | Colab A100 results |
+| `self-learning/` | Self-learning (H3) tests: racing simulator, highway-env, CLINC150 and Banking77 streams, repeated-use test |
 | `story/` | Scrollytelling page source and the CSVs behind its charts |
 
 ## Reproducing
@@ -60,11 +73,9 @@ Lead with what holds up: a fast Rust CPU vector engine, hyperbolic and graph fun
 2. Synthetic: `python scripts/gen_data.py`, then `python scripts/bench.py pgv|ruv ...` and `python scripts/compat.py [--renamed]`.
 3. Real data: `real-data/scripts/prep_dbpedia.py` pulls `KShivendu/dbpedia-entities-openai-1M` from Hugging Face; `run1m.sh` and `run_rest.sh` show the order used. Paths in the shell scripts are those of our machine; adjust them.
 4. GPU: `N=1000000 bash gpu/run_gpu_bench.sh` on a CUDA machine.
+5. Self-learning: see the Reproduce section of `self-learning/README.md`.
 
 ## Caveats
 
 Each configuration ran once with a single client; absolute timings depend on hardware, ratios are the point. Filters used a synthetic category column. ruVector changes quickly, and later releases may behave differently. This is an independent evaluation, not affiliated with the ruVector project.
 
-## Hypothesis 3: does ruVector learn with use?
-
-**H3.** ruVector's self-learning (SONA) makes it better and faster the more it is used, beyond pgvector. **Not supported.** Agents improved by the same amount on every store (pgvector, ruVector, ruVector + SONA, brute force) on a racing simulator, four highway-env driving scenarios, and the CLINC150 and Banking77 feedback streams; SONA's learned adjustment stayed around 1e-5, and repeated use brought no speed-up. Code, results and method: [`self-learning/`](self-learning/). An interactive browser demo of the racing and driving chapters is in [`docs/`](../docs/) at the repository root.
